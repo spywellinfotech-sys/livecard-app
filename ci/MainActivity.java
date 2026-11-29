@@ -213,6 +213,31 @@ public class MainActivity extends BridgeActivity {
         else { requestPermissions(new String[]{Manifest.permission.READ_CALL_LOG}, 71); }
       } });
     }
+    @JavascriptInterface public void downloadUpdate(final String url) {
+      new Thread(new Runnable() { public void run() {
+        try {
+          java.io.File f = new java.io.File(getCacheDir(), "update.apk");
+          String cur = url; java.net.HttpURLConnection c = null;
+          for (int k = 0; k < 6; k++) {
+            c = (java.net.HttpURLConnection) new java.net.URL(cur).openConnection();
+            c.setInstanceFollowRedirects(false); c.setConnectTimeout(20000); c.setReadTimeout(30000);
+            int rc = c.getResponseCode();
+            if (rc >= 300 && rc < 400) { cur = new java.net.URL(new java.net.URL(cur), c.getHeaderField("Location")).toString(); c.disconnect(); continue; }
+            break;
+          }
+          long total = c.getContentLengthLong(), got = 0; int last = -1;
+          java.io.InputStream in = c.getInputStream(); java.io.FileOutputStream o = new java.io.FileOutputStream(f);
+          byte[] b = new byte[65536]; int n;
+          while ((n = in.read(b)) > 0) { o.write(b, 0, n); got += n;
+            if (total > 0) { int p = (int) (got * 100 / total); if (p != last && p < 100) { last = p; jsCall("window.__lcUpd&&window.__lcUpd(" + p + ")"); } } }
+          o.close(); in.close(); c.disconnect();
+          if (got < 100000) throw new Exception("short");
+          jsCall("window.__lcUpd&&window.__lcUpd(100)");
+          runOnUiThread(new Runnable() { public void run() { installApk(); } });
+        } catch (Exception e) { jsCall("window.__lcUpd&&window.__lcUpd(-1)"); }
+      } }).start();
+    }
+    @JavascriptInterface public void installUpdate() { runOnUiThread(new Runnable() { public void run() { installApk(); } }); }
     @JavascriptInterface public int versionCode() {
       try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception e) { return 0; }
     }
@@ -285,6 +310,22 @@ public class MainActivity extends BridgeActivity {
       }
     } catch (Exception e) {}
     jsCall("window.__vcCalls&&window.__vcCalls(" + JSONObject.quote(out.toString()) + ")");
+  }
+  private void installApk() {
+    try {
+      java.io.File f = new java.io.File(getCacheDir(), "update.apk");
+      if (!f.exists()) { jsCall("window.__lcUpd&&window.__lcUpd(-1)"); return; }
+      if (android.os.Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
+        jsCall("window.__lcUpd&&window.__lcUpd(-2)");
+        startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName())));
+        return;
+      }
+      Uri u = androidx.core.content.FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", f);
+      Intent i = new Intent(Intent.ACTION_VIEW);
+      i.setDataAndType(u, "application/vnd.android.package-archive");
+      i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+      startActivity(i);
+    } catch (Exception e) { jsCall("window.__lcUpd&&window.__lcUpd(-1)"); }
   }
   private void sendContacts() {
     new Thread(new Runnable() { public void run() {

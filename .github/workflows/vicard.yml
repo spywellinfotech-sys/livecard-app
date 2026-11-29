@@ -37,7 +37,7 @@ jobs:
           f='<intent-filter android:autoVerify="true"><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="https" android:host="livecard.in" android:pathPrefix="/studio/appauth"/></intent-filter>'
           for pre in ('/v/','/web/','/inv/','/studio/'):
               f+='<intent-filter android:autoVerify="true"><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="https" android:host="livecard.in" android:pathPrefix="'+pre+'"/></intent-filter>'
-          pm='<uses-permission android:name="android.permission.NFC"/><uses-feature android:name="android.hardware.nfc" android:required="false"/><uses-permission android:name="android.permission.CAMERA"/><uses-feature android:name="android.hardware.camera" android:required="false"/><uses-permission android:name="android.permission.READ_CALL_LOG"/><uses-permission android:name="android.permission.READ_CONTACTS"/><uses-permission android:name="android.permission.READ_CALENDAR"/><uses-permission android:name="android.permission.WRITE_CALENDAR"/>'
+          pm='<uses-permission android:name="android.permission.NFC"/><uses-feature android:name="android.hardware.nfc" android:required="false"/><uses-permission android:name="android.permission.CAMERA"/><uses-feature android:name="android.hardware.camera" android:required="false"/><uses-permission android:name="android.permission.READ_CALL_LOG"/><uses-permission android:name="android.permission.READ_CONTACTS"/><uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/><uses-permission android:name="android.permission.READ_CALENDAR"/><uses-permission android:name="android.permission.WRITE_CALENDAR"/>'
           j=s.index('<application')
           s=s[:j]+pm+s[j:]
           i=s.index('</activity>')
@@ -45,6 +45,11 @@ jobs:
           open(p,'w').write(s)
           PY
           grep -n "appauth\|pathPrefix\|CAMERA" android/app/src/main/AndroidManifest.xml
+          grep -q "fileprovider" android/app/src/main/AndroidManifest.xml || { echo "no FileProvider in manifest"; exit 1; }
+          fp=android/app/src/main/res/xml/file_paths.xml
+          mkdir -p android/app/src/main/res/xml
+          if [ ! -f "$fp" ] || ! grep -q "cache-path" "$fp"; then echo '<?xml version="1.0" encoding="utf-8"?><paths xmlns:android="http://schemas.android.com/apk/res/android"><external-path name="my_images" path="." /><cache-path name="my_cache_images" path="." /></paths>' > "$fp"; fi
+          cat "$fp"
       - name: Add QR scanner library
         run: |
           sed -i "0,/^dependencies {/s//dependencies {\n    implementation 'com.google.android.gms:play-services-code-scanner:16.1.0'\n    implementation 'androidx.browser:browser:1.8.0'/" android/app/build.gradle
