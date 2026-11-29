@@ -213,6 +213,9 @@ public class MainActivity extends BridgeActivity {
         else { requestPermissions(new String[]{Manifest.permission.READ_CALL_LOG}, 71); }
       } });
     }
+    @JavascriptInterface public int versionCode() {
+      try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception e) { return 0; }
+    }
     @JavascriptInterface public void addContact(final String json) {
       runOnUiThread(new Runnable() { public void run() {
         try {
