@@ -213,6 +213,12 @@ public class MainActivity extends BridgeActivity {
         else { requestPermissions(new String[]{Manifest.permission.READ_CALL_LOG}, 71); }
       } });
     }
+    @JavascriptInterface public void allContacts() {
+      runOnUiThread(new Runnable() { public void run() {
+        if (checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED) { sendContacts(); }
+        else { requestPermissions(new String[]{Manifest.permission.READ_CONTACTS}, 73); }
+      } });
+    }
     @JavascriptInterface public void addEvents(final String json) {
       runOnUiThread(new Runnable() { public void run() {
         pendingEvents = json;
@@ -249,6 +255,30 @@ public class MainActivity extends BridgeActivity {
       }
     } catch (Exception e) {}
     jsCall("window.__vcCalls&&window.__vcCalls(" + JSONObject.quote(out.toString()) + ")");
+  }
+  private void sendContacts() {
+    new Thread(new Runnable() { public void run() {
+      JSONArray out = new JSONArray();
+      try {
+        Cursor c = getContentResolver().query(ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
+          new String[]{ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME, ContactsContract.CommonDataKinds.Phone.NUMBER},
+          null, null, ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME + " COLLATE NOCASE ASC");
+        java.util.HashSet<String> seen = new java.util.HashSet<String>();
+        if (c != null) {
+          while (c.moveToNext() && out.length() < 5000) {
+            String num = c.getString(1) == null ? "" : c.getString(1).replaceAll("[^0-9]", "");
+            if (num.length() > 10) num = num.substring(num.length() - 10);
+            if (num.length() != 10 || seen.contains(num)) continue;
+            seen.add(num);
+            JSONObject o = new JSONObject();
+            o.put("n", num); o.put("name", c.getString(0) == null ? "" : c.getString(0));
+            out.put(o);
+          }
+          c.close();
+        }
+      } catch (Exception e) {}
+      jsCall("window.__vcAllContacts&&window.__vcAllContacts(" + JSONObject.quote(out.toString()) + ")");
+    } }).start();
   }
   private long writableCalendar() {
     try {
@@ -314,6 +344,7 @@ public class MainActivity extends BridgeActivity {
     boolean ok = res.length > 0;
     for (int r : res) if (r != PackageManager.PERMISSION_GRANTED) ok = false;
     if (code == 71) { if (ok) sendCalls(); else jsCall("window.__vcCalls&&window.__vcCalls('denied')"); }
+    if (code == 73) { if (ok) sendContacts(); else jsCall("window.__vcAllContacts&&window.__vcAllContacts('denied')"); }
     if (code == 72) { if (ok) insertEvents(); else { pendingEvents = null; jsCall("window.__vcCal&&window.__vcCal(-1)"); } }
   }
   private void placeholderEnd() {
