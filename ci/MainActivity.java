@@ -213,6 +213,33 @@ public class MainActivity extends BridgeActivity {
         else { requestPermissions(new String[]{Manifest.permission.READ_CALL_LOG}, 71); }
       } });
     }
+    @JavascriptInterface public void addContact(final String json) {
+      runOnUiThread(new Runnable() { public void run() {
+        try {
+          JSONObject o = new JSONObject(json);
+          Intent i = new Intent(ContactsContract.Intents.Insert.ACTION);
+          i.setType(ContactsContract.RawContacts.CONTENT_TYPE);
+          i.putExtra(ContactsContract.Intents.Insert.NAME, o.optString("name"));
+          if (o.optString("phone").length() > 0) { i.putExtra(ContactsContract.Intents.Insert.PHONE, o.optString("phone")); i.putExtra(ContactsContract.Intents.Insert.PHONE_TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_MOBILE); }
+          if (o.optString("wa").length() > 0) { i.putExtra(ContactsContract.Intents.Insert.SECONDARY_PHONE, o.optString("wa")); i.putExtra(ContactsContract.Intents.Insert.SECONDARY_PHONE_TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_WORK); }
+          if (o.optString("email").length() > 0) i.putExtra(ContactsContract.Intents.Insert.EMAIL, o.optString("email"));
+          if (o.optString("org").length() > 0) i.putExtra(ContactsContract.Intents.Insert.COMPANY, o.optString("org"));
+          if (o.optString("title").length() > 0) i.putExtra(ContactsContract.Intents.Insert.JOB_TITLE, o.optString("title"));
+          if (o.optString("addr").length() > 0) i.putExtra(ContactsContract.Intents.Insert.POSTAL, o.optString("addr"));
+          if (o.optString("web").length() > 0) {
+            java.util.ArrayList<ContentValues> data = new java.util.ArrayList<ContentValues>();
+            ContentValues w = new ContentValues();
+            w.put(ContactsContract.Data.MIMETYPE, ContactsContract.CommonDataKinds.Website.CONTENT_ITEM_TYPE);
+            w.put(ContactsContract.CommonDataKinds.Website.URL, o.optString("web"));
+            w.put(ContactsContract.CommonDataKinds.Website.TYPE, ContactsContract.CommonDataKinds.Website.TYPE_WORK);
+            data.add(w);
+            i.putParcelableArrayListExtra(ContactsContract.Intents.Insert.DATA, data);
+          }
+          i.putExtra("finishActivityOnSaveCompleted", true);
+          startActivity(i);
+        } catch (Exception e) {}
+      } });
+    }
     @JavascriptInterface public void allContacts() {
       runOnUiThread(new Runnable() { public void run() {
         if (checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED) { sendContacts(); }
