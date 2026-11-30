@@ -25,6 +25,68 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 public class MainActivity extends BridgeActivity {
+
+  private boolean extApp(String u) {
+    if (u == null) return true;
+    String l = u.toLowerCase();
+    if (!(l.startsWith("http://") || l.startsWith("https://"))) return true;
+    return l.matches("https?://(wa\\.me|api\\.whatsapp\\.com|chat\\.whatsapp\\.com|maps\\.google\\.[a-z.]+|maps\\.app\\.goo\\.gl|goo\\.gl/maps|play\\.google\\.com|(www\\.|m\\.)?youtube\\.com|youtu\\.be|accounts\\.google\\.com)(/.*)?(\\?.*)?") || l.contains("google.com/maps");
+  }
+  private void openExt(String u) {
+    try { Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(u)); i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); startActivity(i); } catch (Throwable e) {}
+  }
+  private void showWeb(final String url) {
+    try {
+      final android.app.Dialog d = new android.app.Dialog(this, android.R.style.Theme_DeviceDefault_Light_NoActionBar);
+      android.widget.LinearLayout root = new android.widget.LinearLayout(this);
+      root.setOrientation(android.widget.LinearLayout.VERTICAL);
+      root.setBackgroundColor(0xFFFFFFFF);
+      float dp = getResources().getDisplayMetrics().density;
+      android.widget.LinearLayout bar = new android.widget.LinearLayout(this);
+      bar.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+      bar.setGravity(android.view.Gravity.CENTER_VERTICAL);
+      bar.setBackgroundColor(0xFFD4141C);
+      bar.setPadding((int)(6*dp), (int)(4*dp), (int)(6*dp), (int)(4*dp));
+      android.widget.TextView close = new android.widget.TextView(this);
+      close.setText("✕"); close.setTextColor(0xFFFFFFFF); close.setTextSize(22); close.setPadding((int)(12*dp),(int)(6*dp),(int)(14*dp),(int)(6*dp));
+      final android.widget.TextView title = new android.widget.TextView(this);
+      title.setTextColor(0xFFFFFFFF); title.setTextSize(15); title.setSingleLine(true);
+      title.setEllipsize(android.text.TextUtils.TruncateAt.END); title.setText(url);
+      android.widget.LinearLayout.LayoutParams tp = new android.widget.LinearLayout.LayoutParams(0, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+      final android.widget.ProgressBar pb = new android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+      pb.setMax(100);
+      bar.addView(close); bar.addView(title, tp);
+      root.addView(bar, new android.widget.LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, (int)(52*dp)));
+      root.addView(pb, new android.widget.LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, (int)(3*dp)));
+      final WebView w = new WebView(this);
+      android.webkit.WebSettings ws = w.getSettings();
+      ws.setJavaScriptEnabled(true); ws.setDomStorageEnabled(true); ws.setLoadWithOverviewMode(true); ws.setUseWideViewPort(true);
+      ws.setSupportZoom(true); ws.setBuiltInZoomControls(true); ws.setDisplayZoomControls(false);
+      w.setWebViewClient(new android.webkit.WebViewClient() {
+        @Override public boolean shouldOverrideUrlLoading(WebView v, android.webkit.WebResourceRequest r) {
+          String u = r.getUrl().toString();
+          if (extApp(u)) { openExt(u); return true; }
+          return false;
+        }
+        @Override public void onPageFinished(WebView v, String u) { String t = v.getTitle(); title.setText(t != null && t.length() > 0 ? t : u); }
+      });
+      w.setWebChromeClient(new android.webkit.WebChromeClient() {
+        @Override public void onProgressChanged(WebView v, int p) { pb.setProgress(p); pb.setVisibility(p >= 100 ? android.view.View.INVISIBLE : android.view.View.VISIBLE); }
+      });
+      root.addView(w, new android.widget.LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+      close.setOnClickListener(new android.view.View.OnClickListener() { public void onClick(android.view.View v) { d.dismiss(); } });
+      d.setOnKeyListener(new android.content.DialogInterface.OnKeyListener() {
+        public boolean onKey(android.content.DialogInterface di, int k, android.view.KeyEvent e) {
+          if (k == android.view.KeyEvent.KEYCODE_BACK && e.getAction() == android.view.KeyEvent.ACTION_UP) { if (w.canGoBack()) w.goBack(); else d.dismiss(); return true; }
+          return k == android.view.KeyEvent.KEYCODE_BACK;
+        }
+      });
+      d.setOnDismissListener(new android.content.DialogInterface.OnDismissListener() { public void onDismiss(android.content.DialogInterface di) { try { w.destroy(); } catch (Throwable e) {} } });
+      d.setContentView(root);
+      d.show();
+      w.loadUrl(url);
+    } catch (Throwable e) { openExt(url); }
+  }
   public class VcBridge {
     @JavascriptInterface public String save(String b64, String name) {
       try {
@@ -178,6 +240,9 @@ public class MainActivity extends BridgeActivity {
       } catch (Exception e) { return false; }
     }
 
+    @JavascriptInterface public void openWeb(final String url) {
+      runOnUiThread(new Runnable() { public void run() { showWeb(url); } });
+    }
     @JavascriptInterface public void openAuth(final String url) {
       runOnUiThread(new Runnable() { public void run() {
         try {
