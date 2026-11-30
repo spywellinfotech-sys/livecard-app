@@ -153,7 +153,8 @@ public class MainActivity extends BridgeActivity {
                   nd.connect();
                   if (!nd.isWritable()) st = "readonly";
                   else if (nd.getMaxSize() < msg.toByteArray().length) st = "small";
-                  else { nd.writeNdefMessage(msg); st = "ok"; }
+                  else { nd.writeNdefMessage(msg); st = "ok";
+                    try { android.nfc.NdefMessage rb = nd.getNdefMessage(); if (rb == null || !java.util.Arrays.equals(rb.toByteArray(), msg.toByteArray())) st = "verify"; } catch (Exception ev) {} }
                   try { nd.close(); } catch (Exception e2) {}
                 } else {
                   android.nfc.tech.NdefFormatable f = android.nfc.tech.NdefFormatable.get(tag);
@@ -162,6 +163,8 @@ public class MainActivity extends BridgeActivity {
                 }
               } catch (Exception e) { st = "error"; }
               final String s2 = st;
+              String uid = ""; try { byte[] id = tag.getId(); StringBuilder sb2 = new StringBuilder(); for (int i = 0; i < id.length; i++) { if (i > 0) sb2.append(':'); sb2.append(String.format("%02X", id[i])); } uid = sb2.toString(); } catch (Exception eu) {}
+              jsCall("window.__nfcW&&window.__nfcW('{\\\"ok\\\":" + ("ok".equals(s2) ? "true" : "false") + ",\\\"err\\\":\\\"" + s2 + "\\\",\\\"uid\\\":\\\"" + uid + "\\\"}')");
               runOnUiThread(new Runnable() { public void run() { try { a.disableReaderMode(MainActivity.this); } catch (Exception e) {} } });
               jsCall("window.__vcNfc&&window.__vcNfc('" + s2 + "')");
             }
