@@ -274,7 +274,7 @@ public class MainActivity extends BridgeActivity {
     }
     @JavascriptInterface public void recentCalls() {
       runOnUiThread(new Runnable() { public void run() {
-        if (checkSelfPermission(Manifest.permission.READ_CALL_LOG) == PackageManager.PERMISSION_GRANTED) { sendCalls(); }
+        if (checkSelfPermission(Manifest.permission.READ_CALL_LOG) == PackageManager.PERMISSION_GRANTED) { new Thread(new Runnable() { public void run() { sendCalls(); } }).start(); }
         else { requestPermissions(new String[]{Manifest.permission.READ_CALL_LOG}, 71); }
       } });
     }
@@ -354,8 +354,44 @@ public class MainActivity extends BridgeActivity {
       try { getBridge().getWebView().evaluateJavascript(js, null); } catch (Exception e) {}
     } });
   }
+
+  // company / city for each phone number, from the phone's contacts
+  private java.util.HashMap<String, String[]> contactInfo() {
+    java.util.HashMap<Long, String[]> byId = new java.util.HashMap<Long, String[]>();
+    java.util.HashMap<String, String[]> byNum = new java.util.HashMap<String, String[]>();
+    try {
+      Cursor d = getContentResolver().query(ContactsContract.Data.CONTENT_URI,
+        new String[]{ContactsContract.Data.CONTACT_ID, ContactsContract.Data.MIMETYPE, ContactsContract.Data.DATA1, ContactsContract.Data.DATA4, ContactsContract.Data.DATA7},
+        ContactsContract.Data.MIMETYPE + "=? OR " + ContactsContract.Data.MIMETYPE + "=?",
+        new String[]{ContactsContract.CommonDataKinds.Organization.CONTENT_ITEM_TYPE, ContactsContract.CommonDataKinds.StructuredPostal.CONTENT_ITEM_TYPE}, null);
+      if (d != null) {
+        while (d.moveToNext()) {
+          long id = d.getLong(0); String mt = d.getString(1);
+          String[] v = byId.get(id); if (v == null) { v = new String[]{"", ""}; byId.put(id, v); }
+          if (ContactsContract.CommonDataKinds.Organization.CONTENT_ITEM_TYPE.equals(mt)) { String co = d.getString(2); if (co != null && v[0].isEmpty()) v[0] = co.trim(); }
+          else { String city = d.getString(4); if (city == null || city.trim().isEmpty()) city = d.getString(2); if (city != null && v[1].isEmpty()) { city = city.trim().replace('\n', ' '); if (city.length() > 60) city = city.substring(0, 60); v[1] = city; } }
+        }
+        d.close();
+      }
+      if (byId.isEmpty()) return byNum;
+      Cursor c = getContentResolver().query(ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
+        new String[]{ContactsContract.CommonDataKinds.Phone.CONTACT_ID, ContactsContract.CommonDataKinds.Phone.NUMBER}, null, null, null);
+      if (c != null) {
+        while (c.moveToNext()) {
+          String[] v = byId.get(c.getLong(0)); if (v == null) continue;
+          String num = c.getString(1) == null ? "" : c.getString(1).replaceAll("[^0-9]", "");
+          if (num.length() > 10) num = num.substring(num.length() - 10);
+          if (num.length() == 10) byNum.put(num, v);
+        }
+        c.close();
+      }
+    } catch (Exception e) {}
+    return byNum;
+  }
   private void sendCalls() {
     JSONArray out = new JSONArray();
+    java.util.HashMap<String, String[]> info = null;
+    try { if (checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED) info = contactInfo(); } catch (Exception e) {}
     try {
       Cursor c = getContentResolver().query(CallLog.Calls.CONTENT_URI,
         new String[]{CallLog.Calls.NUMBER, CallLog.Calls.CACHED_NAME, CallLog.Calls.TYPE, CallLog.Calls.DATE, CallLog.Calls.DURATION},
@@ -369,6 +405,7 @@ public class MainActivity extends BridgeActivity {
           JSONObject o = new JSONObject();
           o.put("n", num); o.put("name", c.getString(1) == null ? "" : c.getString(1));
           o.put("t", c.getInt(2)); o.put("d", c.getLong(3)); o.put("s", c.getInt(4));
+          if (info != null) { String[] iv = info.get(num); if (iv != null) { o.put("c", iv[0]); o.put("ci", iv[1]); } }
           out.put(o);
         }
         c.close();
@@ -395,6 +432,7 @@ public class MainActivity extends BridgeActivity {
   private void sendContacts() {
     new Thread(new Runnable() { public void run() {
       JSONArray out = new JSONArray();
+      java.util.HashMap<String, String[]> info = contactInfo();
       try {
         Cursor c = getContentResolver().query(ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
           new String[]{ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME, ContactsContract.CommonDataKinds.Phone.NUMBER},
@@ -408,6 +446,7 @@ public class MainActivity extends BridgeActivity {
             seen.add(num);
             JSONObject o = new JSONObject();
             o.put("n", num); o.put("name", c.getString(0) == null ? "" : c.getString(0));
+            String[] iv = info.get(num); if (iv != null) { o.put("c", iv[0]); o.put("ci", iv[1]); }
             out.put(o);
           }
           c.close();
@@ -479,7 +518,7 @@ public class MainActivity extends BridgeActivity {
     super.onRequestPermissionsResult(code, perms, res);
     boolean ok = res.length > 0;
     for (int r : res) if (r != PackageManager.PERMISSION_GRANTED) ok = false;
-    if (code == 71) { if (ok) sendCalls(); else jsCall("window.__vcCalls&&window.__vcCalls('denied')"); }
+    if (code == 71) { if (ok) new Thread(new Runnable() { public void run() { sendCalls(); } }).start(); else jsCall("window.__vcCalls&&window.__vcCalls('denied')"); }
     if (code == 73) { if (ok) sendContacts(); else jsCall("window.__vcAllContacts&&window.__vcAllContacts('denied')"); }
     if (code == 72) { if (ok) insertEvents(); else { pendingEvents = null; jsCall("window.__vcCal&&window.__vcCal(-1)"); } }
   }
