@@ -23,8 +23,19 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import androidx.credentials.CredentialManager;
+import androidx.credentials.CredentialManagerCallback;
+import androidx.credentials.GetCredentialRequest;
+import androidx.credentials.GetCredentialResponse;
+import androidx.credentials.Credential;
+import androidx.credentials.CustomCredential;
+import androidx.credentials.exceptions.GetCredentialException;
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
+import java.util.concurrent.Executors;
 
 public class MainActivity extends BridgeActivity {
+  static final String GOOGLE_WEB_CLIENT = "84303646221-14c06g7bdgoh8mtlipfheoq4q1p74lc0.apps.googleusercontent.com";
 
   private boolean extApp(String u) {
     if (u == null) return true;
@@ -255,6 +266,32 @@ public class MainActivity extends BridgeActivity {
           try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Throwable e2) {}
         }
       } });
+    }
+    /* Native "Sign in with Google" sheet (no supabase.co page). Result: window.__gNat({ok,token,err}). */
+    @JavascriptInterface public boolean googleSignIn(final String hashedNonce) {
+      runOnUiThread(new Runnable() { public void run() {
+        try {
+          GetSignInWithGoogleOption opt = new GetSignInWithGoogleOption.Builder(GOOGLE_WEB_CLIENT).setNonce(hashedNonce).build();
+          GetCredentialRequest req = new GetCredentialRequest.Builder().addCredentialOption(opt).build();
+          CredentialManager.create(MainActivity.this).getCredentialAsync(MainActivity.this, req, null, Executors.newSingleThreadExecutor(),
+            new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
+              @Override public void onResult(GetCredentialResponse r) {
+                try {
+                  Credential c = r.getCredential();
+                  if (c instanceof CustomCredential && GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL.equals(c.getType())) {
+                    String tok = GoogleIdTokenCredential.createFrom(((CustomCredential) c).getData()).getIdToken();
+                    jsCall("window.__gNat&&window.__gNat({ok:true,token:" + JSONObject.quote(tok) + "})");
+                  } else jsCall("window.__gNat&&window.__gNat({ok:false,err:'type'})");
+                } catch (Exception e) { jsCall("window.__gNat&&window.__gNat({ok:false,err:" + JSONObject.quote(String.valueOf(e.getMessage())) + "})"); }
+              }
+              @Override public void onError(GetCredentialException e) {
+                String t = String.valueOf(e.getType());
+                jsCall("window.__gNat&&window.__gNat({ok:false,cancel:" + (t.contains("CANCELED") ? "true" : "false") + ",err:" + JSONObject.quote(t + ": " + e.getMessage()) + "})");
+              }
+            });
+        } catch (Throwable e) { jsCall("window.__gNat&&window.__gNat({ok:false,err:" + JSONObject.quote(String.valueOf(e.getMessage())) + "})"); }
+      }});
+      return true;
     }
     @JavascriptInterface public void scanQr() {
       runOnUiThread(new Runnable() { public void run() {
