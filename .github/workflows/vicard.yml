@@ -70,13 +70,37 @@ jobs:
           mkdir -p ~/.android && cp ci/debug.keystore ~/.android/debug.keystore
       - name: Copy web app into Android
         run: npx cap sync android
+      - name: Small release build (shrink code, same signing key)
+        run: |
+          python3 - <<'PY'
+          import re
+          p='android/app/build.gradle'; s=open(p).read()
+          s=re.sub(r'minifyEnabled\s+false', "minifyEnabled true\n            shrinkResources true\n            signingConfig signingConfigs.debug", s, count=1)
+          assert 'shrinkResources true' in s, 'release block not found'
+          open(p,'w').write(s)
+          PY
+          cat >> android/app/proguard-rules.pro <<'PRO'
+          -dontobfuscate
+          -keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+          -keep class com.spywell.vicard.** { *; }
+          -keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }
+          -keep class com.getcapacitor.** { *; }
+          -keep class com.capacitorjs.** { *; }
+          -keep @com.getcapacitor.annotation.CapacitorPlugin class * { *; }
+          -keep class androidx.credentials.** { *; }
+          -keep class com.google.android.libraries.identity.googleid.** { *; }
+          -dontwarn **
+          PRO
+          grep -n "minifyEnabled\|shrinkResources\|signingConfig" android/app/build.gradle
       - name: Build APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease
           cd ..
-          cp android/app/build/outputs/apk/debug/app-debug.apk vicard-1.0.$VER.apk
+          ls -la android/app/build/outputs/apk/release/
+          cp android/app/build/outputs/apk/release/app-release.apk vicard-1.0.$VER.apk
+          ls -la vicard-1.0.$VER.apk
       - name: Check signing key
         run: $GITHUB_WORKSPACE/tools/check_signing.sh vicard-1.0.$VER.apk ci/debug.keystore
       - name: Upload APK
