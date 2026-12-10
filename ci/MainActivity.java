@@ -343,6 +343,24 @@ public class MainActivity extends BridgeActivity {
       } }).start();
     }
     @JavascriptInterface public void installUpdate() { runOnUiThread(new Runnable() { public void run() { installApk(); } }); }
+    @JavascriptInterface public void pushSetup(final String key, final String since) {
+      try {
+        long sn = 0; try { sn = Long.parseLong(since); } catch (Exception e) {}
+        PushWorker.setup(getApplicationContext(), key, sn);
+        PushWorker.runNow(getApplicationContext());
+        if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
+          runOnUiThread(new Runnable() { public void run() { requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 7711); } });
+        }
+      } catch (Throwable e) {}
+    }
+    @JavascriptInterface public String pushKey() { try { return PushWorker.prefs(getApplicationContext()).getString("key", ""); } catch (Throwable e) { return ""; } }
+    @JavascriptInterface public void pushOff() { try { PushWorker.off(getApplicationContext()); } catch (Throwable e) {} }
+    @JavascriptInterface public boolean pushAllowed() {
+      try { return androidx.core.app.NotificationManagerCompat.from(getApplicationContext()).areNotificationsEnabled(); } catch (Throwable e) { return true; }
+    }
+    @JavascriptInterface public void pushSettings() {
+      try { Intent i = new Intent("android.settings.APP_NOTIFICATION_SETTINGS"); i.putExtra("android.provider.extra.APP_PACKAGE", getPackageName()); i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); startActivity(i); } catch (Throwable e) {}
+    }
     @JavascriptInterface public int versionCode() {
       try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception e) { return 0; }
     }
