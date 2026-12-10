@@ -21,5 +21,5 @@ for f in glob.glob(f'{res}/drawable*/splash.png'):
     sz=int(min(w,h)*0.42)
     lg=src.resize((sz,sz),Image.LANCZOS)
     bg.paste(lg,((w-sz)//2,(h-sz)//2),lg)
-    bg.convert('RGB').save(f)
+    bg.convert('RGB').quantize(colors=96, method=Image.Quantize.MEDIANCUT).save(f, optimize=True)
 print('splash done')
