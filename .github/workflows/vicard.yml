@@ -32,6 +32,7 @@ jobs:
         run: |
           cp ci/MainActivity.java android/app/src/main/java/com/spywell/vicard/MainActivity.java
           cp ci/PushWorker.java android/app/src/main/java/com/spywell/vicard/PushWorker.java
+          cp -r ci/res/. android/app/src/main/res/
           python3 - <<'PY'
           p='android/app/src/main/AndroidManifest.xml'
           s=open(p).read()

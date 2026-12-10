@@ -107,6 +107,18 @@ public class PushWorker extends Worker {
     }
   }
 
+  static int smallIcon(Context c) {
+    int r = c.getResources().getIdentifier("lc_notif", "drawable", c.getPackageName());
+    return r != 0 ? r : c.getApplicationInfo().icon;
+  }
+
+  static android.graphics.Bitmap largeIcon(Context c) {
+    try {
+      int r = c.getResources().getIdentifier("lc_large", "drawable", c.getPackageName());
+      return r != 0 ? android.graphics.BitmapFactory.decodeResource(c.getResources(), r) : null;
+    } catch (Exception e) { return null; }
+  }
+
   static void show(Context c, int id, String title, String text, String url) {
     try {
       if (url == null || url.isEmpty()) url = "/studio/";
@@ -116,7 +128,9 @@ public class PushWorker extends Worker {
       i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
       PendingIntent pi = PendingIntent.getActivity(c, id, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
       NotificationCompat.Builder b = new NotificationCompat.Builder(c, CH)
-        .setSmallIcon(c.getApplicationInfo().icon)
+        .setSmallIcon(smallIcon(c))
+        .setColor(0xFFD4141C)
+        .setLargeIcon(largeIcon(c))
         .setContentTitle(title)
         .setContentText(text)
         .setStyle(new NotificationCompat.BigTextStyle().bigText(text))
