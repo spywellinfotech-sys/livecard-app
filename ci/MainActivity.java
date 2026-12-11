@@ -210,6 +210,18 @@ public class MainActivity extends BridgeActivity {
         } catch (Exception e) {}
       } });
     }
+    @JavascriptInterface public void shareFileText(final String uri, final String mime, final String text) {
+      runOnUiThread(new Runnable() { public void run() {
+        try {
+          Intent i = new Intent(Intent.ACTION_SEND);
+          i.setType(mime == null || mime.isEmpty() ? "video/mp4" : mime);
+          i.putExtra(Intent.EXTRA_STREAM, android.net.Uri.parse(uri));
+          if (text != null && !text.isEmpty()) i.putExtra(Intent.EXTRA_TEXT, text);
+          i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+          startActivity(Intent.createChooser(i, "Share"));
+        } catch (Exception e) {}
+      } });
+    }
     @JavascriptInterface public void share(final String uri) {
       runOnUiThread(new Runnable() { public void run() {
         try {
