@@ -1,0 +1,29 @@
+name: Signing test (temporary)
+on:
+  push:
+    branches: [signing-test]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Try rotation signing with a throwaway phrase
+        env:
+          LC_SIGN_PHRASE: throwaway test phrase not the real key 0001
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download vicard-latest -p LiveCard-latest.apk -R ${{ github.repository }}
+          cp LiveCard-latest.apk a.apk
+          tools/lc_sign.sh a.apk
+          ls -la ci/signing
+          echo "== second run (cert exists) =="
+          cp LiveCard-latest.apk b.apk
+          tools/lc_sign.sh b.apk
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" lineage --in ci/signing/lineage.bin --print-certs -v
+          tools/check_signing.sh b.apk ci/debug.keystore
+          echo "== no phrase, cert exists: must fail =="
+          cp LiveCard-latest.apk c.apk
+          if LC_SIGN_PHRASE= tools/lc_sign.sh c.apk; then echo "SHOULD HAVE FAILED"; exit 1; else echo "failed as expected"; fi
+          echo "== wrong phrase: must fail =="
+          if LC_SIGN_PHRASE="a different wrong phrase 123456" tools/lc_sign.sh c.apk; then echo "SHOULD HAVE FAILED"; exit 1; else echo "failed as expected"; fi
