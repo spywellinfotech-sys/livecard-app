@@ -41,7 +41,9 @@ public class MainActivity extends BridgeActivity {
     if (u == null) return true;
     String l = u.toLowerCase();
     if (!(l.startsWith("http://") || l.startsWith("https://"))) return true;
-    return l.matches("https?://(wa\\.me|api\\.whatsapp\\.com|chat\\.whatsapp\\.com|maps\\.google\\.[a-z.]+|maps\\.app\\.goo\\.gl|goo\\.gl/maps|play\\.google\\.com|(www\\.|m\\.)?youtube\\.com|youtu\\.be|accounts\\.google\\.com)(/.*)?(\\?.*)?") || l.contains("google.com/maps");
+    // social apps, WhatsApp, maps, Play Store: hand to Android so the native app (Instagram, Facebook, YouTube...) or the browser opens
+    if (l.matches("https?://([a-z0-9-]+\\.)*(wa\\.me|whatsapp\\.com|instagram\\.com|instagr\\.am|facebook\\.com|fb\\.com|fb\\.me|fb\\.watch|m\\.me|messenger\\.com|twitter\\.com|x\\.com|t\\.co|linkedin\\.com|lnkd\\.in|t\\.me|telegram\\.me|telegram\\.dog|threads\\.net|threads\\.com|snapchat\\.com|pinterest\\.com|pin\\.it|tiktok\\.com|youtube\\.com|youtu\\.be|g\\.page|maps\\.app\\.goo\\.gl|play\\.google\\.com|accounts\\.google\\.com)([/?#:].*)?")) return true;
+    return l.matches("https?://maps\\.google\\.[a-z.]+([/?#].*)?") || l.contains("goo.gl/maps") || l.contains("google.com/maps");
   }
   private void openExt(String u) {
     try { Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(u)); i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); startActivity(i); } catch (Throwable e) {}
