@@ -113,8 +113,33 @@ jobs:
           ls -la android/app/build/outputs/apk/release/
           cp android/app/build/outputs/apk/release/app-release.apk vicard-1.0.$VER.apk
           ls -la vicard-1.0.$VER.apk
-      - name: Check signing key
+      - name: Sign with the LiveCard private key (Android 9+); older phones keep the old key
+        env:
+          LC_SIGN_PHRASE: ${{ secrets.LC_SIGN_PHRASE }}
+        run: $GITHUB_WORKSPACE/tools/lc_sign.sh vicard-1.0.$VER.apk
+      - name: Check signing key (older phones)
         run: $GITHUB_WORKSPACE/tools/check_signing.sh vicard-1.0.$VER.apk ci/debug.keystore
+      - name: Save the new public certificate and rotation proof (first run with the new key only)
+        if: env.LC_SIGN_BOOTSTRAP == '1'
+        run: |
+          rm -rf /tmp/save
+          git clone -q --depth 5 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" /tmp/save
+          mkdir -p /tmp/save/ci/signing && cp ci/signing/new_cert.pem ci/signing/lineage.bin /tmp/save/ci/signing/
+          cd /tmp/save
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ci/signing && git commit -q -m "App signing: public certificate and rotation proof of the new private key [skip ci]"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 7; done
+          echo "::error::could not save ci/signing (another run may have made a different key first)"; exit 1
+      - name: Wait until livecard.in lists the new key (Google login link back into the app)
+        if: hashFiles('ci/signing/new_cert.pem') != ''
+        timeout-minutes: 330
+        run: |
+          fp=$(openssl x509 -in ci/signing/new_cert.pem -noout -fingerprint -sha256 | cut -d= -f2)
+          for i in $(seq 1 160); do
+            if curl -fsSL "https://livecard.in/.well-known/assetlinks.json?t=$(date +%s)" | grep -qi "$fp"; then echo "assetlinks lists $fp"; exit 0; fi
+            echo "waiting for livecard.in assetlinks to list $fp ($i)"; sleep 120
+          done
+          echo "::error::livecard.in/.well-known/assetlinks.json does not list $fp"; exit 1
       - name: Upload APK
         continue-on-error: true
         uses: actions/upload-artifact@v4
