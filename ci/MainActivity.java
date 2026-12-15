@@ -35,6 +35,8 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 import java.util.concurrent.Executors;
 
 public class MainActivity extends BridgeActivity {
+  // Play Store build: tools/play_source.py (run by .github/workflows/play.yml) sets this to true and swaps the marked blocks
+  static final boolean PLAY = false; // PLAY-FLAG
   static final String GOOGLE_WEB_CLIENT = "84303646221-14c06g7bdgoh8mtlipfheoq4q1p74lc0.apps.googleusercontent.com";
 
   private boolean extApp(String u) {
@@ -54,6 +56,14 @@ public class MainActivity extends BridgeActivity {
       android.widget.LinearLayout root = new android.widget.LinearLayout(this);
       root.setOrientation(android.widget.LinearLayout.VERTICAL);
       root.setBackgroundColor(0xFFFFFFFF);
+      if (PLAY) {
+        // Android 15+ draws apps edge to edge: keep the red bar below the status bar
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(root, (v, ins) -> {
+          androidx.core.graphics.Insets b = ins.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars() | androidx.core.view.WindowInsetsCompat.Type.displayCutout() | androidx.core.view.WindowInsetsCompat.Type.ime());
+          v.setPadding(b.left, b.top, b.right, b.bottom);
+          return androidx.core.view.WindowInsetsCompat.CONSUMED;
+        });
+      }
       float dp = getResources().getDisplayMetrics().density;
       android.widget.LinearLayout bar = new android.widget.LinearLayout(this);
       bar.setOrientation(android.widget.LinearLayout.HORIZONTAL);
@@ -326,18 +336,20 @@ public class MainActivity extends BridgeActivity {
         } catch (Exception e) { jsCall("window.__vcContact&&window.__vcContact('','')"); }
       } });
     }
+    //PLAY-CUT-START (Play Store: no call log permission)
     @JavascriptInterface public void recentCalls() {
       runOnUiThread(new Runnable() { public void run() {
         if (checkSelfPermission(Manifest.permission.READ_CALL_LOG) == PackageManager.PERMISSION_GRANTED) { new Thread(new Runnable() { public void run() { sendCalls(); } }).start(); }
         else { requestPermissions(new String[]{Manifest.permission.READ_CALL_LOG}, 71); }
       } });
     }
+    //PLAY-CUT-END
     // ---- admin: make a card from a phone contact / call log / shared text (WhatsApp) ----
     @JavascriptInterface public int cardSrcV() { return 1; }
     @JavascriptInterface public void pickContactFull() {
       runOnUiThread(new Runnable() { public void run() {
         if (checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED) launchFullPick();
-        else requestPermissions(new String[]{Manifest.permission.READ_CONTACTS}, 74);
+        else askContacts(74);
       } });
     }
     @JavascriptInterface public String takeShare() { String s = pendingShare; pendingShare = null; return s == null ? "" : s; }
@@ -356,6 +368,7 @@ public class MainActivity extends BridgeActivity {
         return s.length() > 4000 ? s.substring(0, 4000) : s;
       } catch (Exception e) { return ""; }
     }
+    //PLAY-CUT-START (Play Store: updates only through Play)
     @JavascriptInterface public void downloadUpdate(final String url) {
       new Thread(new Runnable() { public void run() {
         try {
@@ -381,6 +394,8 @@ public class MainActivity extends BridgeActivity {
       } }).start();
     }
     @JavascriptInterface public void installUpdate() { runOnUiThread(new Runnable() { public void run() { installApk(); } }); }
+    //PLAY-CUT-END
+    @JavascriptInterface public boolean isPlay() { return PLAY; }
     @JavascriptInterface public void pushSetup(final String key, final String since) {
       try {
         long sn = 0; try { sn = Long.parseLong(since); } catch (Exception e) {}
@@ -432,7 +447,7 @@ public class MainActivity extends BridgeActivity {
     @JavascriptInterface public void allContacts() {
       runOnUiThread(new Runnable() { public void run() {
         if (checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED) { sendContacts(); }
-        else { requestPermissions(new String[]{Manifest.permission.READ_CONTACTS}, 73); }
+        else { askContacts(73); }
       } });
     }
     @JavascriptInterface public void addEvents(final String json) {
@@ -443,6 +458,50 @@ public class MainActivity extends BridgeActivity {
       } });
     }
   }
+  // Before asking for the contacts permission: say plainly what is read and where it goes (Play user data policy)
+  private void askContacts(final int code) {
+    if (!PLAY) { requestPermissions(new String[]{Manifest.permission.READ_CONTACTS}, code); return; }
+    try {
+      new android.app.AlertDialog.Builder(this)
+        .setTitle("फ़ोन कॉन्टैक्ट्स की अनुमति")
+        .setMessage("LiveCard आपके फ़ोन के कॉन्टैक्ट्स (नाम, नंबर, कंपनी, पता) पढ़ेगा ताकि आप उनमें से चुनकर Mini CRM / कार्ड में जोड़ सकें।\n\nसिर्फ़ वही कॉन्टैक्ट्स आपके LiveCard खाते में सेव होंगे जिन्हें आप खुद चुनेंगे। बाकी कॉन्टैक्ट्स फ़ोन से बाहर नहीं जाते और हम कोई कॉन्टैक्ट बेचते या शेयर नहीं करते।\n\nLiveCard reads your phone contacts only so you can pick the ones to add. Only the contacts you choose are saved to your LiveCard account.")
+        .setPositiveButton("अनुमति दें", new android.content.DialogInterface.OnClickListener() { public void onClick(android.content.DialogInterface d, int w) { requestPermissions(new String[]{Manifest.permission.READ_CONTACTS}, code); } })
+        .setNegativeButton("नहीं", new android.content.DialogInterface.OnClickListener() { public void onClick(android.content.DialogInterface d, int w) { contactsDenied(code); } })
+        .setOnCancelListener(new android.content.DialogInterface.OnCancelListener() { public void onCancel(android.content.DialogInterface d) { contactsDenied(code); } })
+        .show();
+    } catch (Exception e) { requestPermissions(new String[]{Manifest.permission.READ_CONTACTS}, code); }
+  }
+  private void contactsDenied(int code) {
+    if (code == 73) jsCall("window.__vcAllContacts&&window.__vcAllContacts('denied')");
+    else if (code == 74) launchFullPick();
+  }
+  /*PLAY-ONLY
+  // Play Store build: force update through Google Play (no app use on an old version)
+  private com.google.android.play.core.appupdate.AppUpdateManager updMgr;
+  private ActivityResultLauncher<androidx.activity.result.IntentSenderRequest> updLauncher;
+  private void playUpdateInit() {
+    try {
+      updMgr = com.google.android.play.core.appupdate.AppUpdateManagerFactory.create(this);
+      updLauncher = registerForActivityResult(new ActivityResultContracts.StartIntentSenderForResult(), r -> {
+        if (r.getResultCode() != RESULT_OK) finishAffinity();
+      });
+    } catch (Throwable e) { updMgr = null; }
+  }
+  private void playUpdateCheck() {
+    if (updMgr == null) return;
+    try {
+      updMgr.getAppUpdateInfo().addOnSuccessListener(info -> {
+        try {
+          int a = info.updateAvailability();
+          boolean go = a == com.google.android.play.core.install.model.UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS
+            || (a == com.google.android.play.core.install.model.UpdateAvailability.UPDATE_AVAILABLE && info.isUpdateTypeAllowed(com.google.android.play.core.install.model.AppUpdateType.IMMEDIATE));
+          if (go) updMgr.startUpdateFlowForResult(info, updLauncher, com.google.android.play.core.appupdate.AppUpdateOptions.newBuilder(com.google.android.play.core.install.model.AppUpdateType.IMMEDIATE).build());
+        } catch (Throwable e) {}
+      });
+    } catch (Throwable e) {}
+  }
+  @Override public void onResume() { super.onResume(); playUpdateCheck(); }
+  PLAY-ONLY*/
   private String pendingShare = null;
   private boolean fullPick = false;
   private void launchFullPick() {
@@ -555,6 +614,7 @@ public class MainActivity extends BridgeActivity {
     } catch (Exception e) {}
     return byNum;
   }
+  //PLAY-CUT-START
   private void sendCalls() {
     JSONArray out = new JSONArray();
     java.util.HashMap<String, String[]> info = null;
@@ -596,6 +656,7 @@ public class MainActivity extends BridgeActivity {
       startActivity(i);
     } catch (Exception e) { jsCall("window.__lcUpd&&window.__lcUpd(-1)"); }
   }
+  //PLAY-CUT-END
   private void sendContacts() {
     new Thread(new Runnable() { public void run() {
       JSONArray out = new JSONArray();
@@ -685,7 +746,9 @@ public class MainActivity extends BridgeActivity {
     super.onRequestPermissionsResult(code, perms, res);
     boolean ok = res.length > 0;
     for (int r : res) if (r != PackageManager.PERMISSION_GRANTED) ok = false;
+    //PLAY-CUT-START
     if (code == 71) { if (ok) new Thread(new Runnable() { public void run() { sendCalls(); } }).start(); else jsCall("window.__vcCalls&&window.__vcCalls('denied')"); }
+    //PLAY-CUT-END
     if (code == 74) { launchFullPick(); }
     if (code == 73) { if (ok) sendContacts(); else jsCall("window.__vcAllContacts&&window.__vcAllContacts('denied')"); }
     if (code == 72) { if (ok) insertEvents(); else { pendingEvents = null; jsCall("window.__vcCal&&window.__vcCal(-1)"); } }
@@ -720,6 +783,9 @@ public class MainActivity extends BridgeActivity {
       } catch (Exception e) {}
     });
     try { getBridge().getWebView().addJavascriptInterface(new VcBridge(), "ViNative"); } catch (Exception e) {}
+    /*PLAY-ONLY
+    playUpdateInit();
+    PLAY-ONLY*/
     // cache kept between launches (files are versioned) to save data
     openLink(getIntent(), 1800);
     readShare(getIntent());
