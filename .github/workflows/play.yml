@@ -163,3 +163,12 @@ jobs:
         with:
           name: livecard-play-aab
           path: LiveCard-play-*.aab
+      - name: Keep the unsigned bundle on the play-build branch
+        if: env.SIGNED == '0'
+        run: |
+          mkdir /tmp/pb && cp $OUT /tmp/pb/ && cd /tmp/pb
+          git init -q -b play-build
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $OUT && git commit -qm "Unsigned Play bundle $OUT (sign with the upload key before uploading)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" play-build
