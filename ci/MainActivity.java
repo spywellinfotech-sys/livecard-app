@@ -330,6 +330,30 @@ public class MainActivity extends BridgeActivity {
         else { requestPermissions(new String[]{Manifest.permission.READ_CALL_LOG}, 71); }
       } });
     }
+    // ---- admin: make a card from a phone contact / call log / shared text (WhatsApp) ----
+    @JavascriptInterface public int cardSrcV() { return 1; }
+    @JavascriptInterface public void pickContactFull() {
+      runOnUiThread(new Runnable() { public void run() {
+        if (checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED) launchFullPick();
+        else requestPermissions(new String[]{Manifest.permission.READ_CONTACTS}, 74);
+      } });
+    }
+    @JavascriptInterface public String takeShare() { String s = pendingShare; pendingShare = null; return s == null ? "" : s; }
+    @JavascriptInterface public void setShareTarget(final boolean on) {
+      try {
+        getPackageManager().setComponentEnabledSetting(new android.content.ComponentName(getPackageName(), getPackageName() + ".ShareToCard"),
+          on ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED : PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
+      } catch (Exception e) {}
+    }
+    @JavascriptInterface public String clipText() {
+      try {
+        android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+        if (cm == null || !cm.hasPrimaryClip() || cm.getPrimaryClip() == null || cm.getPrimaryClip().getItemCount() == 0) return "";
+        CharSequence t = cm.getPrimaryClip().getItemAt(0).coerceToText(MainActivity.this);
+        String s = t == null ? "" : t.toString();
+        return s.length() > 4000 ? s.substring(0, 4000) : s;
+      } catch (Exception e) { return ""; }
+    }
     @JavascriptInterface public void downloadUpdate(final String url) {
       new Thread(new Runnable() { public void run() {
         try {
@@ -416,6 +440,77 @@ public class MainActivity extends BridgeActivity {
         else { requestPermissions(new String[]{Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR}, 72); }
       } });
     }
+  }
+  private String pendingShare = null;
+  private boolean fullPick = false;
+  private void launchFullPick() {
+    try {
+      fullPick = true;
+      contactLauncher.launch(new Intent(Intent.ACTION_PICK, ContactsContract.CommonDataKinds.Phone.CONTENT_URI));
+    } catch (Exception e) { fullPick = false; jsCall("window.__vcContactFull&&window.__vcContactFull('')"); }
+  }
+  private static String nz(String s) { return s == null ? "" : s.trim(); }
+  // name, number and (with the contacts permission) company, title, email, address, website of one picked contact
+  private void sendFullContact(Uri row) {
+    JSONObject o = new JSONObject();
+    try {
+      long cid = -1;
+      Cursor c = getContentResolver().query(row, new String[]{ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME, ContactsContract.CommonDataKinds.Phone.NUMBER, ContactsContract.CommonDataKinds.Phone.CONTACT_ID}, null, null, null);
+      if (c != null) {
+        if (c.moveToFirst()) { o.put("name", nz(c.getString(0))); o.put("tel", nz(c.getString(1))); cid = c.getLong(2); }
+        c.close();
+      }
+      if (cid >= 0 && checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED) {
+        Cursor d = getContentResolver().query(ContactsContract.Data.CONTENT_URI,
+          new String[]{ContactsContract.Data.MIMETYPE, ContactsContract.Data.DATA1, ContactsContract.Data.DATA4, ContactsContract.Data.DATA7, ContactsContract.Data.DATA8, ContactsContract.Data.DATA9},
+          ContactsContract.Data.CONTACT_ID + "=?", new String[]{String.valueOf(cid)}, null);
+        JSONArray tels = new JSONArray();
+        if (d != null) {
+          while (d.moveToNext()) {
+            String mt = d.getString(0), v = nz(d.getString(1));
+            if (ContactsContract.CommonDataKinds.Phone.CONTENT_ITEM_TYPE.equals(mt)) { if (!v.isEmpty()) tels.put(v); }
+            else if (ContactsContract.CommonDataKinds.Email.CONTENT_ITEM_TYPE.equals(mt)) { if (!o.has("email") && !v.isEmpty()) o.put("email", v); }
+            else if (ContactsContract.CommonDataKinds.Organization.CONTENT_ITEM_TYPE.equals(mt)) { if (!o.has("org") && !v.isEmpty()) o.put("org", v); String ti = nz(d.getString(2)); if (!o.has("title") && !ti.isEmpty()) o.put("title", ti); }
+            else if (ContactsContract.CommonDataKinds.StructuredPostal.CONTENT_ITEM_TYPE.equals(mt)) { if (!o.has("addr") && !v.isEmpty()) { o.put("addr", v); o.put("city", nz(d.getString(3))); o.put("state", nz(d.getString(4))); o.put("pin", nz(d.getString(5))); } }
+            else if (ContactsContract.CommonDataKinds.Website.CONTENT_ITEM_TYPE.equals(mt)) { if (!o.has("web") && !v.isEmpty()) o.put("web", v); }
+          }
+          d.close();
+        }
+        o.put("tels", tels);
+      }
+    } catch (Exception e) {}
+    jsCall("window.__vcContactFull&&window.__vcContactFull(" + JSONObject.quote(o.toString()) + ")");
+  }
+  // text / vCard shared into LiveCard (e.g. from WhatsApp) – kept until the web app asks for it
+  private void readShare(final Intent i) {
+    if (i == null || !Intent.ACTION_SEND.equals(i.getAction())) return;
+    new Thread(new Runnable() { public void run() {
+      try {
+        JSONObject o = new JSONObject();
+        CharSequence t = i.getCharSequenceExtra(Intent.EXTRA_TEXT);
+        String tx = t == null ? "" : t.toString();
+        if (tx.length() > 20000) tx = tx.substring(0, 20000);
+        o.put("text", tx);
+        o.put("subject", nz(i.getStringExtra(Intent.EXTRA_SUBJECT)));
+        String ty = nz(i.getType());
+        o.put("type", ty);
+        Uri u = null; try { u = i.getParcelableExtra(Intent.EXTRA_STREAM); } catch (Exception e) {}
+        if (u != null) {
+          String mt = ty; try { String r = getContentResolver().getType(u); if (r != null) mt = r; } catch (Exception e) {}
+          if (mt.startsWith("text/")) {
+            java.io.InputStream in = getContentResolver().openInputStream(u);
+            if (in != null) {
+              java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream(); byte[] buf = new byte[8192]; int n;
+              while ((n = in.read(buf)) > 0 && bo.size() < 65536) bo.write(buf, 0, n);
+              in.close();
+              o.put("file", bo.toString("UTF-8"));
+            }
+          }
+        }
+        pendingShare = o.toString();
+        jsCall("window.__vcShare&&window.__vcShare()");
+      } catch (Exception e) {}
+    } }).start();
   }
   private String pendingEvents = null;
   private ActivityResultLauncher<Intent> contactLauncher;
@@ -589,6 +684,7 @@ public class MainActivity extends BridgeActivity {
     boolean ok = res.length > 0;
     for (int r : res) if (r != PackageManager.PERMISSION_GRANTED) ok = false;
     if (code == 71) { if (ok) new Thread(new Runnable() { public void run() { sendCalls(); } }).start(); else jsCall("window.__vcCalls&&window.__vcCalls('denied')"); }
+    if (code == 74) { launchFullPick(); }
     if (code == 73) { if (ok) sendContacts(); else jsCall("window.__vcAllContacts&&window.__vcAllContacts('denied')"); }
     if (code == 72) { if (ok) insertEvents(); else { pendingEvents = null; jsCall("window.__vcCal&&window.__vcCal(-1)"); } }
   }
@@ -610,7 +706,9 @@ public class MainActivity extends BridgeActivity {
     contactLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
       try {
         Intent d = result.getData();
-        if (result.getResultCode() != RESULT_OK || d == null || d.getData() == null) return;
+        boolean full = fullPick; fullPick = false;
+        if (result.getResultCode() != RESULT_OK || d == null || d.getData() == null) { if (full) jsCall("window.__vcContactFull&&window.__vcContactFull('')"); return; }
+        if (full) { final Uri row = d.getData(); new Thread(new Runnable() { public void run() { sendFullContact(row); } }).start(); return; }
         Cursor c = getContentResolver().query(d.getData(), new String[]{ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME, ContactsContract.CommonDataKinds.Phone.NUMBER}, null, null, null);
         if (c != null && c.moveToFirst()) {
           String nm = c.getString(0) == null ? "" : c.getString(0), no = c.getString(1) == null ? "" : c.getString(1);
@@ -622,6 +720,7 @@ public class MainActivity extends BridgeActivity {
     try { getBridge().getWebView().addJavascriptInterface(new VcBridge(), "ViNative"); } catch (Exception e) {}
     // cache kept between launches (files are versioned) to save data
     openLink(getIntent(), 1800);
+    readShare(getIntent());
     getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
       @Override public void handleOnBackPressed() {
         try {
@@ -635,5 +734,5 @@ public class MainActivity extends BridgeActivity {
       }
     });
   }
-  @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); openLink(i, 50); }
+  @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); openLink(i, 50); readShare(i); }
 }

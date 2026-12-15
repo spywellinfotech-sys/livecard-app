@@ -44,6 +44,10 @@ jobs:
           s=s[:j]+pm+s[j:]
           i=s.index('</activity>')
           s=s[:i]+f+s[i:]
+          # admin only: "share to LiveCard" (WhatsApp contact / text) -> new card. Off until the app turns it on for the admin.
+          al='<activity-alias android:name=".ShareToCard" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true" android:label="LiveCard: Make card"><intent-filter><action android:name="android.intent.action.SEND"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="text/plain"/><data android:mimeType="text/x-vcard"/><data android:mimeType="text/vcard"/><data android:mimeType="text/directory"/></intent-filter></activity-alias>'
+          i=s.index('</activity>')+len('</activity>')
+          s=s[:i]+al+s[i:]
           open(p,'w').write(s)
           PY
           grep -n "appauth\|pathPrefix\|CAMERA" android/app/src/main/AndroidManifest.xml
