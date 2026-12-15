@@ -1,0 +1,11 @@
+name: URL header check
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        required: true
+jobs:
+  head:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -sSIL "${{ inputs.url }}"
