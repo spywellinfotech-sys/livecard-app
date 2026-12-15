@@ -22,6 +22,7 @@ jobs:
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           "$BT/apksigner" lineage --in ci/signing/lineage.bin --print-certs -v
           tools/check_signing.sh b.apk ci/debug.keystore
+          "$BT/apksigner" verify --print-certs --min-sdk-version 28 b.apk | grep -m2 "SHA-256"
           echo "== no phrase, cert exists: must fail =="
           cp LiveCard-latest.apk c.apk
           if LC_SIGN_PHRASE= tools/lc_sign.sh c.apk; then echo "SHOULD HAVE FAILED"; exit 1; else echo "failed as expected"; fi
