@@ -1,0 +1,15 @@
+  bash arg: -p
+  bash arg: com.spywell.livecard.admin
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.spywell.livecard.admin, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.spywell.livecard.admin"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.spywell.livecard.admin"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=220ms (0ms mobile, 0ms wifi, 220ms not connected)
