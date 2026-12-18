@@ -417,6 +417,11 @@ public class MainActivity extends BridgeActivity {
     @JavascriptInterface public int versionCode() {
       try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception e) { return 0; }
     }
+    // LiveCard CRM: call from the CRM, then a follow-up popup when the call ends
+    @JavascriptInterface public void crmCall(final String json) { runOnUiThread(new Runnable() { public void run() { crmStart(json); } }); }
+    @JavascriptInterface public String takeCallEnd() { return crmTake(); }
+    @JavascriptInterface public String takeCallResults() { try { return CallPop.take(getApplicationContext()); } catch (Throwable e) { return "[]"; } }
+    @JavascriptInterface public String callPopState() { return "{\"phone\":" + CallPop.phoneOk(MainActivity.this) + ",\"overlay\":" + CallPop.overlayOk(MainActivity.this) + "}"; }
     @JavascriptInterface public void addContact(final String json) {
       runOnUiThread(new Runnable() { public void run() {
         try {
@@ -500,7 +505,7 @@ public class MainActivity extends BridgeActivity {
       });
     } catch (Throwable e) {}
   }
-  @Override public void onResume() { super.onResume(); playUpdateCheck(); }
+  @Override public void onResume() { super.onResume(); playUpdateCheck(); crmResume(); }
   PLAY-ONLY*/
   private String pendingShare = null;
   private boolean fullPick = false;
@@ -742,6 +747,70 @@ public class MainActivity extends BridgeActivity {
     } catch (Exception e) {}
     jsCall("window.__vcCal&&window.__vcCal(" + n + ")");
   }
+  private boolean crmDialAfter = false;
+  private void crmStart(String json) {
+    try {
+      JSONObject j = new JSONObject(json);
+      j.put("ph", "dial"); j.put("t", System.currentTimeMillis());
+      CallPop.setPending(this, j);
+    } catch (Throwable e) { return; }
+    CallPop.listen(this);
+    final android.content.SharedPreferences p = CallPop.prefs(this);
+    if (!CallPop.phoneOk(this) && !p.getBoolean("askPhone", false)) {
+      new android.app.AlertDialog.Builder(this).setTitle("कॉल के बाद फ़ॉलो-अप")
+        .setMessage("CRM से कॉल करने पर, कॉल कटते ही LiveCard एक छोटा पॉपअप दिखाएगा जिसमें आप फ़ॉलो-अप भर सकेंगे, ताकि कोई एंट्री न छूटे।\n\nइसके लिए अगली स्क्रीन पर \"फ़ोन\" की इजाज़त दें। इससे सिर्फ़ यह पता चलता है कि कॉल कब कटी। हम आपकी कॉल न सुनते हैं, न रिकॉर्ड करते हैं।")
+        .setPositiveButton("ठीक है", (d, w) -> { p.edit().putBoolean("askPhone", true).apply(); requestPermissions(new String[]{Manifest.permission.READ_PHONE_STATE}, 75); })
+        .setNegativeButton("अभी नहीं", (d, w) -> { p.edit().putBoolean("askPhone", true).apply(); crmOverlayStep(); })
+        .setCancelable(false).show();
+      return;
+    }
+    crmOverlayStep();
+  }
+  private void crmOverlayStep() {
+    final android.content.SharedPreferences p = CallPop.prefs(this);
+    if (CallPop.phoneOk(this) && !CallPop.overlayOk(this) && !p.getBoolean("askOverlay", false)) {
+      new android.app.AlertDialog.Builder(this).setTitle("पॉपअप दिखाने की इजाज़त")
+        .setMessage("कॉल कटने के बाद फ़ॉलो-अप का पॉपअप फ़ोन की स्क्रीन पर दिखे, इसके लिए अगली स्क्रीन पर LiveCard के लिए \"दूसरे ऐप के ऊपर दिखाएँ\" (Display over other apps) चालू करें, फिर वापस आएँ।")
+        .setPositiveButton("ठीक है", (d, w) -> {
+          p.edit().putBoolean("askOverlay", true).apply(); crmDialAfter = true;
+          try { startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName()))); } catch (Throwable e) { crmDialAfter = false; crmDial(); }
+        })
+        .setNegativeButton("अभी नहीं", (d, w) -> { p.edit().putBoolean("askOverlay", true).apply(); crmDial(); })
+        .setCancelable(false).show();
+      return;
+    }
+    crmDial();
+  }
+  private void crmDial() {
+    try {
+      JSONObject j = CallPop.pending(this); if (j == null) return;
+      j.put("ph", "dial"); j.put("t", System.currentTimeMillis()); CallPop.setPending(this, j);
+      String m = j.optString("mobile", "").replaceAll("[^0-9+]", "");
+      if (m.length() == 10) m = "+91" + m;
+      Intent i = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + Uri.encode(m)));
+      startActivity(i);
+    } catch (Throwable e) {}
+  }
+  /** The ended call for the CRM page to open its own follow-up sheet (no popup permission, or "open in app"). */
+  private String crmTake() {
+    try {
+      JSONObject j = CallPop.pending(this); if (j == null) return "";
+      String ph = j.optString("ph", "");
+      boolean noWatch = !CallPop.phoneOk(this) || CallPop.cb == null;
+      boolean ready = "app".equals(ph) || ("ended".equals(ph) && CallPop.shown == null)
+        || ("dial".equals(ph) && noWatch && System.currentTimeMillis() - j.optLong("t", 0) > 8000);
+      if (!ready) return "";
+      CallPop.setPending(this, null);
+      j.remove("tok"); j.remove("key");
+      return j.toString();
+    } catch (Throwable e) { return ""; }
+  }
+  private void crmResume() {
+    try {
+      if (crmDialAfter) { crmDialAfter = false; crmDial(); return; }
+      if (CallPop.pending(this) != null) jsCall("window.__vcCallEnd&&window.__vcCallEnd()");
+    } catch (Throwable e) {}
+  }
   @Override public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
     super.onRequestPermissionsResult(code, perms, res);
     boolean ok = res.length > 0;
@@ -750,6 +819,7 @@ public class MainActivity extends BridgeActivity {
     if (code == 71) { if (ok) new Thread(new Runnable() { public void run() { sendCalls(); } }).start(); else jsCall("window.__vcCalls&&window.__vcCalls('denied')"); }
     //PLAY-CUT-END
     if (code == 74) { launchFullPick(); }
+    if (code == 75) { CallPop.listen(this); crmOverlayStep(); }
     if (code == 73) { if (ok) sendContacts(); else jsCall("window.__vcAllContacts&&window.__vcAllContacts('denied')"); }
     if (code == 72) { if (ok) insertEvents(); else { pendingEvents = null; jsCall("window.__vcCal&&window.__vcCal(-1)"); } }
   }
@@ -783,6 +853,7 @@ public class MainActivity extends BridgeActivity {
       } catch (Exception e) {}
     });
     try { getBridge().getWebView().addJavascriptInterface(new VcBridge(), "ViNative"); } catch (Exception e) {}
+    try { CallPop.listen(this); } catch (Throwable e) {}
     /*PLAY-ONLY
     playUpdateInit();
     PLAY-ONLY*/
@@ -802,5 +873,8 @@ public class MainActivity extends BridgeActivity {
       }
     });
   }
+  //PLAY-CUT-START (Play build has its own onResume above)
+  @Override public void onResume() { super.onResume(); crmResume(); }
+  //PLAY-CUT-END
   @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); openLink(i, 50); readShare(i); }
 }
