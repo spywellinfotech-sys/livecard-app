@@ -1,0 +1,57 @@
+name: LiveCard APK check (emulator)
+
+# Installs the latest website APK (release vicard-latest) on an Android emulator with Google APIs,
+# opens it, and keeps install result, crash log and a screenshot on branch app-check.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Get APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p apk out
+          gh release download vicard-latest -R ${{ github.repository }} -p 'LiveCard-latest.apk' -D apk
+          ls -la apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install and open on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: |
+            adb logcat -c || true
+            (adb install -r apk/LiveCard-latest.apk 2>&1; echo "exit $?") | tee out/install.txt
+            adb shell dumpsys package com.spywell.vicard | grep -E "versionName|versionCode" | head -3 > out/version.txt || true
+            adb shell monkey -p com.spywell.vicard -c android.intent.category.LAUNCHER 1 2>&1 | tee out/launch.txt
+            sleep 35
+            adb shell pidof com.spywell.vicard > out/pid.txt 2>&1 || echo "not running" >> out/pid.txt
+            adb exec-out screencap -p > out/screen.png || true
+            adb shell am force-stop com.spywell.vicard; sleep 2
+            adb shell am start -a android.intent.action.VIEW -d https://livecard.in/studio/ -n com.spywell.vicard/.MainActivity 2>&1 | tee -a out/launch.txt
+            sleep 20
+            adb shell pidof com.spywell.vicard > out/pid2.txt 2>&1 || echo "not running" >> out/pid2.txt
+            adb logcat -d > out/logcat-all.txt || true
+            grep -E "AndroidRuntime|FATAL|com.spywell.vicard|Firebase|FirebaseApp|LcFcm|Capacitor|INSTALL_" out/logcat-all.txt | tail -400 > out/logcat.txt || true
+      - name: Keep results on branch app-check
+        if: always()
+        run: |
+          cd out && rm -f logcat-all.txt
+          git init -q -b app-check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -q -m "APK check [skip ci]"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" app-check
