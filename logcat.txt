@@ -1,0 +1,400 @@
+12-20 16:17:59.857  1801  2511 E FirebaseInstanceId: Topic sync or token retrieval failed on hard failure exceptions: AUTHENTICATION_FAILED. Won't retry the operation.
+12-20 16:17:59.883  1052  1052 D CarrierSvcBindHelper: onPackageAdded: com.spywell.vicard
+12-20 16:17:59.903  1052  1346 D ImsResolver: maybeAddedImsService, packageName: com.spywell.vicard
+12-20 16:18:00.043  1831  2825 E FirebaseInstanceId: Topic sync or token retrieval failed on hard failure exceptions: AUTHENTICATION_FAILED. Won't retry the operation.
+12-20 16:18:00.134  2354  2796 E FirebaseInstanceId: Topic sync or token retrieval failed on hard failure exceptions: AUTHENTICATION_FAILED. Won't retry the operation.
+12-20 16:18:00.203   521   553 I ActivityManager: Start proc 3512:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.spywell.vicard/org.chromium.content.app.SandboxedProcessService0:0}
+12-20 16:18:00.601   521  1756 D ConnectivityService: requestNetwork for uid/pid:10192/3378 activeRequest: null callbackRequest: 86 [NetworkRequest [ REQUEST id=87, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.spywell.vicard UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-20 16:18:00.612   521   758 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=87, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.spywell.vicard UnderlyingNetworks: Null] ]
+12-20 16:18:00.612   521   758 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=87, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.spywell.vicard UnderlyingNetworks: Null] ]
+12-20 16:18:00.612   521   758 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=87, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.spywell.vicard UnderlyingNetworks: Null] ]
+12-20 16:18:00.612   521   758 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=87, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.spywell.vicard UnderlyingNetworks: Null] ]
+12-20 16:18:00.650  3378  3378 D Capacitor: Starting BridgeActivity
+12-20 16:18:00.832   521  1177 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:01.253   521  2621 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:01.284   521  2898 D CoreBackPreview: Window{c9fb54c u0 com.spywell.vicard/com.spywell.vicard.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f6dd498, mPriority=0, mIsAnimationCallback=false}
+12-20 16:18:01.361   521   923 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:01.505   521   923 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:01.591   521  2413 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:01.790   521   540 I ActivityTaskManager: Displayed com.spywell.vicard/.MainActivity for user 0: +3s798ms
+12-20 16:18:01.838   521  2682 W InputManager-JNI: Input channel object 'd21c02d Splash Screen com.spywell.vicard (client)' was disposed without first being removed with the input manager!
+12-20 16:18:01.839   521  1760 D CoreBackPreview: Window{d21c02d u0 Splash Screen com.spywell.vicard EXITING}: Setting back callback null
+12-20 16:18:02.071   521  1762 I ImeTracker: com.spywell.vicard:bfc936bc: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-20 16:18:02.072   521  1762 I ImeTracker: com.spywell.vicard:bfc936bc: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-20 16:18:02.102  1552  1552 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.spywell.vicard fieldId=0 fieldName=null extras=null}, false)
+12-20 16:18:02.325   521  2413 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:02.611   521   907 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:02.633   521   907 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:02.634   521  3157 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:02.690   521  1755 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:02.703   521  2413 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:02.709   521  2413 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:02.730   521  1757 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:02.733   521  1762 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:02.742   521  1762 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:02.742   521  1762 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:02.756   521  1753 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:02.780   521   827 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:02.888   521   534 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:02.972   521  1754 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:03.641   521  1809 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:03.651   521  1809 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:03.865   521  1916 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:04.116   521   923 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:04.191  1052  1052 D CarrierSvcBindHelper: onPackageModified: com.spywell.vicard
+12-20 16:18:04.576  1648  1648 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.spywell.vicard], userId:[0], reason:[package is added.].
+12-20 16:18:04.835  1466  3186 I IntentFilterIntentOp: Verifying IntentFilter. verificationId:5 scheme:"https" hosts:"livecard.in" package:"com.spywell.vicard". [CONTEXT service_id=244 ]
+12-20 16:18:05.138   521   896 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.193   521  3073 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.194   521  3073 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.194   521  3073 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.196   521  3073 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.242   521  1916 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.254  1052  1346 D ImsResolver: maybeAddedImsService, packageName: com.spywell.vicard
+12-20 16:18:05.487  1648  1648 I AiAiEcho: AppFetcherImpl onPackageChanged com.spywell.vicard.
+12-20 16:18:05.496  1648  3494 I AiAiEcho: AppIndexer Package:[com.spywell.vicard] UserProfile:[0] Enabled:[true].
+12-20 16:18:05.497  1648  3494 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.spywell.vicard], userId:[0], reason:[package is updated.].
+12-20 16:18:05.556   521   535 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.652   521  1757 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.714   521  3157 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.716   521  3157 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.718   521   907 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.781   521   535 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.781   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.782   521   901 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.782   521   535 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.784   521   596 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.819   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.840   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.886   521   907 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.905   521   907 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.906   521   907 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.913   521   907 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.931   521   907 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.933   521   907 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.940   521   907 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.946   521  2621 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.978   521  2621 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.979   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.988   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.988   521  1916 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.989   521  1916 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.992   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.996   521  1762 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.996   521  1762 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.997   521  1762 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.997   521  1762 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:05.999   521  1762 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:06.004   521  2621 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:06.005   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:06.006   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:06.008   521  1177 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:06.146   521  2621 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:06.643   521  3157 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:06.743  3378  4030 D ProfileInstaller: Installing profile for com.spywell.vicard
+12-20 16:18:07.188  1052  1052 D CarrierSvcBindHelper: onPackageModified: com.spywell.vicard
+12-20 16:18:07.194  1052  1346 D ImsResolver: maybeAddedImsService, packageName: com.spywell.vicard
+12-20 16:18:07.431   521  2284 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:07.442   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:07.452   521  3073 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:07.506   521  2284 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:07.621   521  1916 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:07.807   521  1753 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:07.808   521   535 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:07.817   521  1755 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:07.903   521  1755 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.005   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.006   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.007   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.007   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.009   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.009   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.012   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.013   521  1762 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.013   521  1762 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.189   521   907 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.191   521  1177 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.193   521  1762 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.197   521  3073 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.197   521  1177 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.198   521  1177 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.198   521  1177 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.199   521  3073 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.200   521  1755 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.200   521  1755 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.205   521   907 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.422   521   901 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.456   521  1748 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.459   521   535 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.522   521  2697 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.523   521  2697 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.604   521  1916 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.652   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.654   521   534 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.654   521   534 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.659   521   534 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.676   521   534 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.731   521   907 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.917   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.918   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.921   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.922   521  1759 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.929   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.937   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.946   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.948   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:08.950   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:09.000   521  1755 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:09.016   521  1177 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:09.026   521  1916 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:09.034   521  1759 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:09.793   521  1757 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:09.796   521  1753 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:09.798   521  1757 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:10.050   521  3073 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:10.053   521  2284 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:10.055   521  2284 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:10.271   521  2898 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:10.272   521  2682 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:10.302   521  1760 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:10.319   521  2898 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:10.320   521  2898 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:10.333   521  3073 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:10.334   521  3073 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:10.358   521   599 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:10.358   521   599 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:10.359   521  3073 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:10.360   521   599 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:10.366   521  2898 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:10.366   521  2898 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:10.367   521   599 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:10.406   521  3073 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:10.407   521   599 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:10.546  3967  4296 E FirebaseInstanceId: Topic sync or token retrieval failed on hard failure exceptions: AUTHENTICATION_FAILED. Won't retry the operation.
+12-20 16:18:10.619  1648  1648 I AiAiEcho: AppFetcherImpl onPackageChanged com.spywell.vicard.
+12-20 16:18:10.623  1648  3493 I AiAiEcho: AppIndexer Package:[com.spywell.vicard] UserProfile:[0] Enabled:[true].
+12-20 16:18:10.623  1648  3493 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.spywell.vicard], userId:[0], reason:[package is updated.].
+12-20 16:18:10.980   521  1759 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:11.563   521  2898 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:11.565   521  2898 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:11.576   521  2898 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:11.578   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:11.579   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:11.580   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:11.584   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:11.585   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:11.591   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:11.591   521  2898 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:11.618   521  2898 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:11.626   521  1753 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:11.627   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:11.627   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:11.633   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:11.634   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:11.635   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:11.651   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:11.657   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:11.659   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:11.663   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:11.663   521  2898 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:11.674   521  1753 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:13.266  1466  3969 I BlockstoreStorage: Clearing Blockstore Data for package com.spywell.vicard [CONTEXT service_id=258 ]
+12-20 16:18:13.988   521  3073 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:13.988   521  1762 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:14.049   521   907 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:14.158   521  1754 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:14.417   521  1755 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:14.619  1466  4552 I SystemUpdate: [Execution,InstallationIntentOperation] Received intent: Intent { act=com.google.android.gms.update.INSTALL_UPDATE cat=[targeted_intent_op_prefix:.update.execution.InstallationIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService }.
+12-20 16:18:14.785   521  3073 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:14.790   521  3073 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:14.792   521  3073 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:14.814   521   599 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:14.815   521   599 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:14.816   521   599 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:14.817   521   599 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:14.817   521   599 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:14.819   521   599 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:14.819   521   599 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:14.828   521  1755 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:15.890   521   896 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:15.898   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:15.898   521  2284 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:15.899   521  2284 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:15.899   521  2284 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:15.899   521  2284 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.323   521   827 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.360   521   827 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.371   521   827 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.373   521  2898 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.373   521  2898 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.377   521  2898 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.397   521   827 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.399   521   827 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.686   521  1753 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.686   521   896 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.689   521  1753 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.690   521   896 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.690   521   896 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.693   521  1753 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.693   521   896 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.694   521  1753 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.694   521   896 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.724   521   896 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.726   521  2682 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.727   521  2682 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.727   521  2682 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.773   521  1748 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.774   521  1748 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.774   521  1748 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:16.774   521  1748 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:17.007   521  1755 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:17.009   521  1755 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:17.010   521  1755 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:17.012   521  1755 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:17.308   521  1748 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:17.309   521  1748 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:17.310   521  1748 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:17.310   521  1748 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:17.311   521  1748 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:17.312   521  1748 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:17.313   521  1748 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:17.313   521  1748 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:17.313   521  1748 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:17.314   521  1748 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:17.315   521  1748 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:17.521   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:17.643   521   896 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:17.645   521  2621 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:17.665   521  3157 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:17.666   521   896 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:17.667   521  3157 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:17.668   521  1748 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:17.981   521   896 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:18.023   521   896 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:18.033   521  2898 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:18.035   521   896 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:18.036   521   896 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:18.037   521   896 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:18.038   521   896 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:18.055   521   896 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:18.057   521   896 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:18.059   521   896 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:18.061   521   896 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:18.062   521   896 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:18.081   521   896 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:18.082   521  3157 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:18.083   521  2621 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:18.084   521  2621 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:18.085   521  2621 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:18.143   521  1753 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:18.170   521   827 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:18.171   521  1759 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:18.422   521   827 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:18.633   521   535 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:19.559   521  1759 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:19.564   521   827 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:19.786   521   827 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:19.788   521   827 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:19.788   521   827 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:20.083   521   535 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:20.085   521   535 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:20.249   521  1759 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:20.341   521   535 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:20.342   521   535 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:20.343   521   923 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:20.610  1466  3968 I SystemUpdate: [Execution,InstallationIntentOperation] Received intent: Intent { act=com.google.android.gms.update.INSTALL_UPDATE cat=[targeted_intent_op_prefix:.update.execution.InstallationIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService }.
+12-20 16:18:22.407  1466  4552 I SystemUpdate: [Execution,InstallationIntentOperation] Received intent: Intent { act=com.google.android.gms.update.INSTALL_UPDATE cat=[targeted_intent_op_prefix:.update.execution.InstallationIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService }.
+12-20 16:18:24.370   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:24.373   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:24.375   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:24.377   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:24.379   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:26.293   521  1760 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:26.297   521  1760 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:28.646   521  1809 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:28.647   521  1809 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:28.648   521  1809 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:28.648   521  1916 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:28.649   521   827 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:28.649   521  1916 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:28.739  4457  4565 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+12-20 16:18:28.742  4457  4593 I BugleNetwork: FirebaseRegistrationStartupTask: Enabling Firebase component
+12-20 16:18:28.742   521  1809 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:29.543   521  3139 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:29.545   521   827 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:32.305   521  2621 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:32.996   521  3157 W ActivityManager: Unable to start service Intent { act=com.google.android.play.core.splitinstall.BIND_SPLIT_INSTALL_SERVICE pkg=com.android.vending } U=0: not found
+12-20 16:18:34.075   521   901 I ActivityManager: Force stopping com.spywell.vicard appid=10192 user=0: from pid 5080
+12-20 16:18:34.084   521   901 I ActivityManager: Killing 3378:com.spywell.vicard/u0a192 (adj 0): stop com.spywell.vicard due to from pid 5080
+12-20 16:18:34.101   521   901 W ActivityTaskManager: Force removing ActivityRecord{502974d u0 com.spywell.vicard/.MainActivity t8 f}}: app died, no saved state
+12-20 16:18:34.105   521   827 I ImeTracker: com.spywell.vicard:d80a3219: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-20 16:18:34.107   521   827 I ImeTracker: com.spywell.vicard:d80a3219: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-20 16:18:34.147   521   907 I WindowManager: WIN DEATH: Window{c9fb54c u0 com.spywell.vicard/com.spywell.vicard.MainActivity}
+12-20 16:18:34.148   521   907 W InputManager-JNI: Input channel object 'c9fb54c com.spywell.vicard/com.spywell.vicard.MainActivity (client)' was disposed without first being removed with the input manager!
+12-20 16:18:34.148   838   868 V WindowManagerShell: Transition requested: android.os.BinderProxy@fb08766 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.spywell.vicard/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.spywell.vicard/com.spywell.vicard.MainActivity} numActivities=0 lastActiveTime=48501 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@64eeaa7} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-20 16:18:34.151   521   767 D ConnectivityService: releasing NetworkRequest [ REQUEST id=87, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.spywell.vicard UnderlyingNetworks: Null] ] (release request)
+12-20 16:18:34.209   521   544 W WindowManager: Failed to deliver inset control state change to w=Window{c9fb54c u0 com.spywell.vicard/com.spywell.vicard.MainActivity EXITING}
+12-20 16:18:34.250   521  1760 V ActivityManager: Got obituary of 3378:com.spywell.vicard
+12-20 16:18:34.401  1052  1052 D CarrierSvcBindHelper: onHandleForceStop: [com.spywell.vicard]
+12-20 16:18:34.422   521   540 V WindowManager: Sent Transition #7 createdAt=12-20 16:18:34.103 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.spywell.vicard/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.spywell.vicard/com.spywell.vicard.MainActivity} numActivities=0 lastActiveTime=48501 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{9ccd9e6 Task{ec21202 #8 type=standard A=10192:com.spywell.vicard}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-20 16:18:34.423   521   540 V WindowManager:     info={id=7 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9ccd9e6 Task{ec21202 #8 type=standard A=10192:com.spywell.vicard}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0xab12b28 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{381d1d4 Task{902871f #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xfbdc407 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{f3ad676 token=android.os.Binder@5b0afab})/@0xf51d7d5 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-20 16:18:34.440   521  2413 W WindowManager: Exception thrown during dispatchAppVisibility Window{c9fb54c u0 com.spywell.vicard/com.spywell.vicard.MainActivity EXITING}
+12-20 16:18:36.463   521   535 V SplashScreenExceptionList: SplashScreen checking exception for package com.spywell.vicard (target sdk:34) -> false
+12-20 16:18:36.500   838   868 V WindowManagerShell: Transition requested: android.os.BinderProxy@3360cab TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=https://livecard.in/... flg=0x10000000 cmp=com.spywell.vicard/.MainActivity } baseActivity=ComponentInfo{com.spywell.vicard/com.spywell.vicard.MainActivity} topActivity=ComponentInfo{com.spywell.vicard/com.spywell.vicard.MainActivity} origActivity=null realActivity=ComponentInfo{com.spywell.vicard/com.spywell.vicard.MainActivity} numActivities=1 lastActiveTime=86524 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@d21af08} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{2dc26a1 com.spywell.vicard.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-20 16:18:36.504   521   535 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://livecard.in/... flg=0x10000000 cmp=com.spywell.vicard/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-20 16:18:36.539   521  1760 D CoreBackPreview: Window{782abcc u0 Splash Screen com.spywell.vicard}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2e5452a, mPriority=0, mIsAnimationCallback=false}
+12-20 16:18:36.580   521   553 I ActivityManager: Start proc 5129:com.spywell.vicard/u0a192 for next-top-activity {com.spywell.vicard/com.spywell.vicard.MainActivity}
+12-20 16:18:36.591   521   540 V WindowManager: Sent Transition #8 createdAt=12-20 16:18:36.368 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW dat=https://livecard.in/... flg=0x10000000 cmp=com.spywell.vicard/.MainActivity } baseActivity=ComponentInfo{com.spywell.vicard/com.spywell.vicard.MainActivity} topActivity=ComponentInfo{com.spywell.vicard/com.spywell.vicard.MainActivity} origActivity=null realActivity=ComponentInfo{com.spywell.vicard/com.spywell.vicard.MainActivity} numActivities=1 lastActiveTime=86524 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{69896fb Task{d36e70f #9 type=standard A=10192:com.spywell.vicard}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{e1af318 com.spywell.vicard.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-20 16:18:36.591   521   540 V WindowManager:     info={id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{69896fb Task{d36e70f #9 type=standard A=10192:com.spywell.vicard}}} m=OPEN f=NONE leash=Surface(name=Task=9)/@0x94daaf5 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{381d1d4 Task{902871f #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xfbdc407 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-20 16:18:36.748  5129  5129 D nativeloader: Configuring clns-6 for other apk /data/app/~~_-HTdYSeyvrNLciFjx7pAw==/com.spywell.vicard-RC7WhFUJI0qWaMlE-mTqQg==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~_-HTdYSeyvrNLciFjx7pAw==/com.spywell.vicard-RC7WhFUJI0qWaMlE-mTqQg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.spywell.vicard
+12-20 16:18:36.833  5129  5129 V GraphicsEnvironment: ANGLE GameManagerService for com.spywell.vicard: false
+12-20 16:18:36.833  5129  5129 V GraphicsEnvironment: com.spywell.vicard is not listed in per-application setting
+12-20 16:18:36.838  5129  5129 W FirebaseApp: Default FirebaseApp failed to initialize because no default options were found. This usually means that com.google.gms:google-services was not applied to your gradle project.
+12-20 16:18:36.838  5129  5129 I FirebaseInitProvider: FirebaseApp initialization unsuccessful
+12-20 16:18:37.117   521   553 I ActivityManager: Start proc 5159:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.spywell.vicard/org.chromium.content.app.SandboxedProcessService0:0}
+12-20 16:18:37.453   521   827 D ConnectivityService: requestNetwork for uid/pid:10192/5129 activeRequest: null callbackRequest: 122 [NetworkRequest [ REQUEST id=123, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.spywell.vicard UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-20 16:18:37.455   521   758 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=123, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.spywell.vicard UnderlyingNetworks: Null] ]
+12-20 16:18:37.456   521   758 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=123, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.spywell.vicard UnderlyingNetworks: Null] ]
+12-20 16:18:37.457   521   758 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=123, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.spywell.vicard UnderlyingNetworks: Null] ]
+12-20 16:18:37.458   521   758 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=123, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.spywell.vicard UnderlyingNetworks: Null] ]
+12-20 16:18:37.517  5129  5129 D Capacitor: Starting BridgeActivity
+12-20 16:18:37.787   521   907 D CoreBackPreview: Window{86d21c8 u0 com.spywell.vicard/com.spywell.vicard.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@88c8bd3, mPriority=0, mIsAnimationCallback=false}
+12-20 16:18:38.157   521   540 I ActivityTaskManager: Displayed com.spywell.vicard/.MainActivity for user 0: +1s858ms
+12-20 16:18:38.171   521  2697 D CoreBackPreview: Window{782abcc u0 Splash Screen com.spywell.vicard EXITING}: Setting back callback null
+12-20 16:18:38.174   521   827 W InputManager-JNI: Input channel object '782abcc Splash Screen com.spywell.vicard (client)' was disposed without first being removed with the input manager!
+12-20 16:18:38.278   521  2807 I ImeTracker: com.spywell.vicard:63d112: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-20 16:18:38.279   521  2807 I ImeTracker: com.spywell.vicard:63d112: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-20 16:18:38.291  1552  1552 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.spywell.vicard fieldId=0 fieldName=null extras=null}, false)
+12-20 16:18:38.677   521  2697 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:38.691   521  2697 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:38.812   521  2898 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:39.270   521  3073 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:39.472   521  2413 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:39.479   521  2413 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:39.480   521  2413 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:39.928   521  2413 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:39.936   521  2413 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:40.013   521  2621 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:43.570  5129  5297 D ProfileInstaller: Installing profile for com.spywell.vicard
+12-20 16:18:46.344   521   901 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:48.349   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:48.389   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:48.394   521   827 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:52.737   521   596 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:52.741   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:52.741   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:52.742   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:52.750   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:52.811   521  3157 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:52.814   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:52.979   521   827 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:52.985   521  2807 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:53.072  1466  5461 I SystemUpdate: [Execution,InstallationIntentOperation] Received intent: Intent { act=com.google.android.gms.update.INSTALL_UPDATE cat=[targeted_intent_op_prefix:.update.execution.InstallationIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService }.
+12-20 16:18:54.765   521  1756 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:54.881   521  1756 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:55.321   521   923 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:55.321   521   923 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:56.096   521  1760 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:56.099   521  2284 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:56.318   521  1762 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-20 16:18:56.319   521  1762 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE

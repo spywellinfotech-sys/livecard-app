@@ -1,0 +1,2 @@
+    versionCode=136 minSdk=22 targetSdk=34
+    versionName=1.0.136
