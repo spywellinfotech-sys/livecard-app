@@ -807,7 +807,13 @@ public class MainActivity extends BridgeActivity {
       return j.toString();
     } catch (Throwable e) { return ""; }
   }
+  // 21 Dec 2026: tells the page how long the app was away (WhatsApp / share sheet), so the share gate counts the share
+  private long lcPausedAt = 0;
+  @Override public void onPause() { super.onPause(); lcPausedAt = System.currentTimeMillis(); }
   private void crmResume() {
+    try {
+      if (lcPausedAt > 0) { long ms = System.currentTimeMillis() - lcPausedAt; lcPausedAt = 0; jsCall("window.__lcResume&&window.__lcResume(" + ms + ")"); }
+    } catch (Throwable e) {}
     try {
       if (crmDialAfter) { crmDialAfter = false; crmDial(); return; }
       if (CallPop.pending(this) != null) jsCall("window.__vcCallEnd&&window.__vcCallEnd()");
