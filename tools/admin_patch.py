@@ -57,6 +57,7 @@ def post():
     m = m.replace(back_re, 'u.matches("https://livecard\\\\.in/studio/admin/?(\\\\?.*)?(#.*)?")) { w.loadUrl("' + HOME + '"); return; }', 1)
     open(jd + "/MainActivity.java", "w", encoding="utf8").write(m)
     open(jd + "/PushWorker.java", "w", encoding="utf8").write(java("ci/PushWorker.java"))
+    open(jd + "/CallPop.java", "w", encoding="utf8").write(java("ci/CallPop.java"))  # CRM call follow-up popup (used by MainActivity)
     shutil.copytree("ci/res", "android/app/src/main/res", dirs_exist_ok=True)
 
     p = "android/app/src/main/AndroidManifest.xml"
@@ -64,6 +65,7 @@ def post():
     pm = ('<uses-permission android:name="android.permission.NFC"/><uses-feature android:name="android.hardware.nfc" android:required="false"/>'
           '<uses-permission android:name="android.permission.CAMERA"/><uses-feature android:name="android.hardware.camera" android:required="false"/>'
           '<uses-permission android:name="android.permission.READ_CALL_LOG"/><uses-permission android:name="android.permission.READ_CONTACTS"/>'
+          '<uses-permission android:name="android.permission.READ_PHONE_STATE"/><uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>'
           '<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>'
           '<uses-permission android:name="android.permission.READ_CALENDAR"/><uses-permission android:name="android.permission.WRITE_CALENDAR"/>'
           '<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>'
