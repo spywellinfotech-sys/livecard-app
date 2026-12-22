@@ -1,9 +1,9 @@
 name: LiveCard Admin APK
 
 # Separate admin app (package com.spywell.livecard.admin). Built only on demand.
-# The APK comes out UNSIGNED and is kept on the branch admin-build; it is signed
-# outside GitHub with the admin key (never stored in this public repo), then the
-# signed APK + admin-v.json go to the branch admin-release, which livecard.in serves
+# The APK is signed with the same fixed key as the user app (ci/debug.keystore) and goes,
+# with admin-v.json, to the branch admin-release (22 Dec 2026: the earlier separate admin key was lost).
+# livecard.in serves that branch
 # as /app/LiveCard-Admin.apk and /app/admin-v.json (admin force update).
 on:
   workflow_dispatch:
@@ -92,12 +92,18 @@ jobs:
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           "$BT/zipalign" -c -p 4 LiveCard-Admin-v1.0.$VER-unsigned.apk && echo "aligned"
           "$BT/aapt" dump badging LiveCard-Admin-v1.0.$VER-unsigned.apk | head -3
-      - name: Keep unsigned APK on branch admin-build
+      - name: Sign (same fixed key as the LiveCard user app, ci/debug.keystore) and publish to admin-release
         run: |
-          mkdir out && cp LiveCard-Admin-v1.0.$VER-unsigned.apk out/ && cd out
-          echo "{\"v\":$VER}" > build.json
-          git init -q -b admin-build
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          OUT=LiveCard-Admin-v1.0.$VER.apk
+          "$BT/zipalign" -p -f 4 LiveCard-Admin-v1.0.$VER-unsigned.apk aligned.apk
+          "$BT/apksigner" sign --ks ci/debug.keystore --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out $OUT aligned.apk
+          "$BT/apksigner" verify --print-certs $OUT | head -5
+          "$BT/aapt" dump badging $OUT | head -2
+          mkdir rel && cp $OUT rel/ && cp $OUT rel/LiveCard-Admin.apk && cd rel
+          echo "{\"v\":$VER}" > admin-v.json
+          git init -q -b admin-release
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add . && git commit -q -m "LiveCard Admin 1.0.$VER unsigned [skip ci]"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" admin-build
+          git add . && git commit -q -m "LiveCard Admin 1.0.$VER (signed) [skip ci]"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" admin-release
