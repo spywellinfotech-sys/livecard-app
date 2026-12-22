@@ -196,6 +196,42 @@ public class MainActivity extends BridgeActivity {
       } });
       return true;
     }
+    // NFC read-only lock (22 Dec 2026, John: "Nfc card read only banega"): the tag must already hold exactly this link
+    // (read back first), then it is made read-only for ever. Result: window.__nfcL('{"ok":..,"err":"locked|already|mismatch|empty|cantlock|unsupported|error","uid":".."}')
+    @JavascriptInterface public boolean lockNfc(final String url) {
+      final android.nfc.NfcAdapter a = android.nfc.NfcAdapter.getDefaultAdapter(MainActivity.this);
+      if (a == null || !a.isEnabled()) return false;
+      runOnUiThread(new Runnable() { public void run() {
+        try {
+          a.enableReaderMode(MainActivity.this, new android.nfc.NfcAdapter.ReaderCallback() {
+            public void onTagDiscovered(android.nfc.Tag tag) {
+              String st;
+              try {
+                byte[] want = new android.nfc.NdefMessage(android.nfc.NdefRecord.createUri(url)).toByteArray();
+                android.nfc.tech.Ndef nd = android.nfc.tech.Ndef.get(tag);
+                if (nd == null) st = "unsupported";
+                else {
+                  nd.connect();
+                  android.nfc.NdefMessage cur = null; try { cur = nd.getNdefMessage(); } catch (Exception er) {}
+                  if (cur == null) st = "empty";
+                  else if (!java.util.Arrays.equals(cur.toByteArray(), want)) st = "mismatch";
+                  else if (!nd.isWritable()) st = "already";
+                  else if (!nd.canMakeReadOnly()) st = "cantlock";
+                  else st = nd.makeReadOnly() ? "locked" : "cantlock";
+                  try { nd.close(); } catch (Exception e2) {}
+                }
+              } catch (Exception e) { st = "error"; }
+              final String s2 = st;
+              String uid = ""; try { byte[] id = tag.getId(); StringBuilder sb2 = new StringBuilder(); for (int i = 0; i < id.length; i++) { if (i > 0) sb2.append(':'); sb2.append(String.format("%02X", id[i])); } uid = sb2.toString(); } catch (Exception eu) {}
+              boolean ok = "locked".equals(s2) || "already".equals(s2);
+              runOnUiThread(new Runnable() { public void run() { try { a.disableReaderMode(MainActivity.this); } catch (Exception e) {} } });
+              jsCall("window.__nfcL&&window.__nfcL('{\\\"ok\\\":" + (ok ? "true" : "false") + ",\\\"err\\\":\\\"" + s2 + "\\\",\\\"uid\\\":\\\"" + uid + "\\\"}')");
+            }
+          }, android.nfc.NfcAdapter.FLAG_READER_NFC_A | android.nfc.NfcAdapter.FLAG_READER_NFC_B | android.nfc.NfcAdapter.FLAG_READER_NFC_F | android.nfc.NfcAdapter.FLAG_READER_NFC_V | android.nfc.NfcAdapter.FLAG_READER_SKIP_NDEF_CHECK | android.nfc.NfcAdapter.FLAG_READER_NO_PLATFORM_SOUNDS, null);
+        } catch (Exception e) { jsCall("window.__nfcL&&window.__nfcL('{\\\"ok\\\":false,\\\"err\\\":\\\"error\\\",\\\"uid\\\":\\\"\\\"}')"); }
+      } });
+      return true;
+    }
     @JavascriptInterface public void emailFile(final String uri, final String to, final String subject, final String body) {
       runOnUiThread(new Runnable() { public void run() {
         try {
