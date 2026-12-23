@@ -41,8 +41,8 @@ jobs:
         run: python3 tools/admin_patch.py post
       - name: Libraries (QR scanner, Google sign-in, background work)
         run: |
-          sed -i "0,/^dependencies {/s//dependencies {\n    implementation 'com.google.android.gms:play-services-code-scanner:16.1.0'\n    implementation 'androidx.browser:browser:1.8.0'\n    implementation 'androidx.credentials:credentials:1.3.0'\n    implementation 'androidx.credentials:credentials-play-services-auth:1.3.0'\n    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'\n    implementation 'androidx.work:work-runtime:2.9.1'/" android/app/build.gradle
-          grep -n "code-scanner" android/app/build.gradle
+          sed -i "0,/^dependencies {/s//dependencies {\n    implementation 'com.google.android.gms:play-services-code-scanner:16.1.0'\n    implementation 'androidx.browser:browser:1.8.0'\n    implementation 'androidx.credentials:credentials:1.3.0'\n    implementation 'androidx.credentials:credentials-play-services-auth:1.3.0'\n    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'\n    implementation 'androidx.work:work-runtime:2.9.1'\n    implementation 'com.google.firebase:firebase-messaging:24.1.0'/" android/app/build.gradle
+          grep -n "code-scanner\|firebase-messaging" android/app/build.gradle
       - name: Apply app icon
         run: |
           pip install pillow --break-system-packages -q || pip install pillow -q
@@ -79,6 +79,7 @@ jobs:
           -keep class com.google.firebase.components.** { *; }
           -keep class com.google.android.datatransport.** { *; }
           -keep class androidx.work.** { *; }
+          -keep class com.google.firebase.** { *; }
           -dontwarn **
           PRO
       - name: Build APK (unsigned)

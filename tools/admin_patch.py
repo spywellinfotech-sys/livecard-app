@@ -58,6 +58,10 @@ def post():
     open(jd + "/MainActivity.java", "w", encoding="utf8").write(m)
     open(jd + "/PushWorker.java", "w", encoding="utf8").write(java("ci/PushWorker.java"))
     open(jd + "/CallPop.java", "w", encoding="utf8").write(java("ci/CallPop.java"))  # CRM call follow-up popup (used by MainActivity)
+    # 23 Dec 2026: Firebase (instant admin notifications when the app is closed), same as the user app.
+    # Settings come from LiveCard's server (lc_fcm_app_cfg; the admin package may use the user app's Firebase entry).
+    open(jd + "/LcFcm.java", "w", encoding="utf8").write(java("ci/LcFcm.java"))
+    open(jd + "/LcMsgService.java", "w", encoding="utf8").write(java("ci/LcMsgService.java"))
     shutil.copytree("ci/res", "android/app/src/main/res", dirs_exist_ok=True)
 
     p = "android/app/src/main/AndroidManifest.xml"
@@ -79,6 +83,10 @@ def post():
           '<data android:mimeType="text/plain"/><data android:mimeType="text/x-vcard"/><data android:mimeType="text/vcard"/><data android:mimeType="text/directory"/></intent-filter></activity-alias>')
     i = s.index("</activity>") + len("</activity>")
     s = s[:i] + al + s[i:]
+    fx = ('<provider android:name=".LcFcm" android:authorities="${applicationId}.lcfcm" android:exported="false" android:initOrder="200"/>'
+          '<service android:name=".LcMsgService" android:exported="false"><intent-filter><action android:name="com.google.firebase.MESSAGING_EVENT"/></intent-filter></service>')
+    k = s.rindex("</application>")
+    s = s[:k] + fx + s[k:]
     assert "fileprovider" in s, "no FileProvider in manifest"
     assert "autoVerify" not in s
     open(p, "w", encoding="utf8").write(s)

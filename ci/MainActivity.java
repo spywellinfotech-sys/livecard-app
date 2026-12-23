@@ -438,7 +438,7 @@ public class MainActivity extends BridgeActivity {
         PushWorker.setup(getApplicationContext(), key, sn);
         PushWorker.runNow(getApplicationContext());
         // Firebase (instant notifications when the app is closed). Only in builds that include LcFcm.
-        try { Class.forName("com.spywell.vicard.LcFcm").getMethod("start", android.content.Context.class).invoke(null, getApplicationContext()); } catch (Throwable fe) {}
+        try { Class.forName(MainActivity.class.getName().replace("MainActivity", "LcFcm")).getMethod("start", android.content.Context.class).invoke(null, getApplicationContext()); } catch (Throwable fe) {}
         if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
           runOnUiThread(new Runnable() { public void run() { requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 7711); } });
         }
