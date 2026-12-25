@@ -153,6 +153,7 @@ jobs:
         with:
           name: vicard-apk
           path: vicard-*.apk
+          retention-days: 2
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}

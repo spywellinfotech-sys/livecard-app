@@ -170,6 +170,7 @@ jobs:
         with:
           name: livecard-play-aab
           path: LiveCard-play-*.aab
+          retention-days: 2
       - name: Keep the unsigned bundle on the play-build branch
         if: env.SIGNED == '0'
         run: |
