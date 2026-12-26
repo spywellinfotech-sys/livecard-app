@@ -452,6 +452,13 @@ public class MainActivity extends BridgeActivity {
     @JavascriptInterface public void pushSettings() {
       try { Intent i = new Intent("android.settings.APP_NOTIFICATION_SETTINGS"); i.putExtra("android.provider.extra.APP_PACKAGE", getPackageName()); i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); startActivity(i); } catch (Throwable e) {}
     }
+    // 26 Dec 2026 (John: "Or screenshots disable karne h"): no screenshots / screen recording while the QR page is open.
+    // The page turns it on when the QR shows and off when it closes; everything else in the app stays normal.
+    @JavascriptInterface public void secure(final boolean on) {
+      runOnUiThread(new Runnable() { public void run() {
+        try { if (on) getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE); else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE); } catch (Throwable e) {}
+      } });
+    }
     @JavascriptInterface public int versionCode() {
       try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception e) { return 0; }
     }
