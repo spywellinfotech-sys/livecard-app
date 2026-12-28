@@ -270,6 +270,30 @@ public class MainActivity extends BridgeActivity {
         } catch (Exception e) {}
       } });
     }
+    // 28 Dec 2026 (John: "more sharing options"): share a saved file straight to one app (WhatsApp, Facebook, Instagram...)
+    @JavascriptInterface public String appsAvail() {
+      String[] P = { "com.whatsapp", "com.whatsapp.w4b", "com.facebook.katana", "com.facebook.lite", "com.instagram.android" };
+      StringBuilder b = new StringBuilder();
+      for (String p : P) { try { getPackageManager().getPackageInfo(p, 0); if (b.length() > 0) b.append(','); b.append(p); } catch (Exception e) {} }
+      return b.toString();
+    }
+    @JavascriptInterface public boolean shareTo(final String uri, final String mime, final String text, final String pkg) {
+      try { getPackageManager().getPackageInfo(pkg, 0); } catch (Exception e) { return false; }
+      runOnUiThread(new Runnable() { public void run() {
+        try {
+          Intent i = new Intent(Intent.ACTION_SEND);
+          i.setType(mime == null || mime.isEmpty() ? "video/mp4" : mime);
+          i.putExtra(Intent.EXTRA_STREAM, android.net.Uri.parse(uri));
+          if (text != null && !text.isEmpty()) i.putExtra(Intent.EXTRA_TEXT, text);
+          i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+          i.setPackage(pkg);
+          startActivity(i);
+        } catch (Exception e) {
+          try { Intent c = new Intent(Intent.ACTION_SEND); c.setType(mime); c.putExtra(Intent.EXTRA_STREAM, android.net.Uri.parse(uri)); c.putExtra(Intent.EXTRA_TEXT, text); c.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION); startActivity(Intent.createChooser(c, "Share")); } catch (Exception e2) {}
+        }
+      } });
+      return true;
+    }
     @JavascriptInterface public void share(final String uri) {
       runOnUiThread(new Runnable() { public void run() {
         try {
