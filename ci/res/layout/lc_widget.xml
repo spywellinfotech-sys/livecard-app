@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/lcw_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="10dp"
+    android:background="@drawable/lc_widget_bg">
+    <ImageView
+        android:id="@+id/lcw_qr"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:adjustViewBounds="true"
+        android:scaleType="fitCenter"
+        android:contentDescription="LiveCard QR" />
+    <TextView
+        android:id="@+id/lcw_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="#1D1D26"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:text="LiveCard QR" />
+    <TextView
+        android:id="@+id/lcw_sub"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="#9D0B12"
+        android:textSize="11sp"
+        android:text="स्कैन करें · मेरा कार्ड" />
+</LinearLayout>

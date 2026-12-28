@@ -34,6 +34,7 @@ jobs:
           cp ci/PushWorker.java android/app/src/main/java/com/spywell/vicard/PushWorker.java
           cp ci/LcFcm.java ci/LcMsgService.java android/app/src/main/java/com/spywell/vicard/
           cp ci/CallPop.java android/app/src/main/java/com/spywell/vicard/CallPop.java
+          cp ci/LcWidget.java android/app/src/main/java/com/spywell/vicard/LcWidget.java
           cp -r ci/res/. android/app/src/main/res/
           python3 - <<'PY'
           p='android/app/src/main/AndroidManifest.xml'
@@ -58,6 +59,10 @@ jobs:
           fx='<provider android:name=".LcFcm" android:authorities="${applicationId}.lcfcm" android:exported="false" android:initOrder="200"/><service android:name=".LcMsgService" android:exported="false"><intent-filter><action android:name="com.google.firebase.MESSAGING_EVENT"/></intent-filter></service>'
           k=s.rindex('</application>')
           s=s[:k]+fx+s[k:]
+          # 28 Dec 2026: LiveCard QR home-screen widget
+          wg='<receiver android:name=".LcWidget" android:exported="false" android:label="LiveCard QR"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/lc_widget_info"/></receiver>'
+          k=s.rindex('</application>')
+          s=s[:k]+wg+s[k:]
           open(p,'w').write(s)
           PY
           grep -n "appauth\|pathPrefix\|CAMERA" android/app/src/main/AndroidManifest.xml
@@ -159,6 +164,7 @@ jobs:
           path: vicard-*.apk
           retention-days: 2
       - name: Publish GitHub Release
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

@@ -483,6 +483,33 @@ public class MainActivity extends BridgeActivity {
         try { if (on) getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE); else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE); } catch (Throwable e) {}
       } });
     }
+    // 28 Dec 2026: home-screen QR widget (LcWidget). The page sends the QR picture + name; no class reference so other builds still compile.
+    @JavascriptInterface public boolean setWidget(String b64, String name, String url) {
+      try {
+        byte[] d = Base64.decode(b64, Base64.DEFAULT);
+        if (d.length < 100 || d.length > 3000000) return false;
+        java.io.File f = new java.io.File(getFilesDir(), "lc_widget_qr.png");
+        java.io.FileOutputStream o = new java.io.FileOutputStream(f); o.write(d); o.close();
+        getSharedPreferences("lc_widget", 0).edit().putString("name", name == null ? "" : (name.length() > 40 ? name.substring(0, 40) : name)).putString("url", url == null ? "" : url).apply();
+        android.content.ComponentName cn = new android.content.ComponentName(MainActivity.this, getPackageName() + ".LcWidget");
+        int[] ids = android.appwidget.AppWidgetManager.getInstance(MainActivity.this).getAppWidgetIds(cn);
+        Intent u = new Intent(android.appwidget.AppWidgetManager.ACTION_APPWIDGET_UPDATE);
+        u.setComponent(cn); u.putExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_IDS, ids);
+        sendBroadcast(u);
+        return true;
+      } catch (Exception e) { return false; }
+    }
+    @JavascriptInterface public int widgetCount() {
+      try { return android.appwidget.AppWidgetManager.getInstance(MainActivity.this).getAppWidgetIds(new android.content.ComponentName(MainActivity.this, getPackageName() + ".LcWidget")).length; } catch (Exception e) { return -1; }
+    }
+    @JavascriptInterface public boolean pinWidget() {
+      try {
+        if (android.os.Build.VERSION.SDK_INT < 26) return false;
+        android.appwidget.AppWidgetManager m = getSystemService(android.appwidget.AppWidgetManager.class);
+        if (m == null || !m.isRequestPinAppWidgetSupported()) return false;
+        return m.requestPinAppWidget(new android.content.ComponentName(MainActivity.this, getPackageName() + ".LcWidget"), null, null);
+      } catch (Exception e) { return false; }
+    }
     @JavascriptInterface public int versionCode() {
       try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception e) { return 0; }
     }
