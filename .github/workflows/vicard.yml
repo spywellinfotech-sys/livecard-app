@@ -156,6 +156,13 @@ jobs:
             echo "waiting for livecard.in assetlinks to list $fp ($i)"; sleep 120
           done
           echo "::error::livecard.in/.well-known/assetlinks.json does not list $fp"; exit 1
+      - name: Check the home-screen widget is in the APK
+        run: |
+          A=$(ls $ANDROID_HOME/build-tools/*/aapt2 | sort -V | tail -1)
+          $A dump xmltree --file AndroidManifest.xml vicard-1.0.$VER.apk | grep -q "LcWidget" || { echo "::error::LcWidget receiver missing"; exit 1; }
+          $A dump resources vicard-1.0.$VER.apk > /tmp/res.txt
+          for r in layout/lc_widget xml/lc_widget_info drawable/lc_widget_bg id/lcw_qr id/lcw_root id/lcw_name id/lcw_sub; do grep -q "$r" /tmp/res.txt || { echo "::error::$r missing"; exit 1; }; done
+          echo "widget OK"
       - name: Upload APK
         continue-on-error: true
         uses: actions/upload-artifact@v4
