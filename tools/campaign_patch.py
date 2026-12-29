@@ -23,6 +23,9 @@ def pre():
     h = h.replace(old, "var URL='" + HOME + "';")
     h = h.replace("<title>LiveCard</title>", "<title>" + NAME + "</title>")
     open("www/index.html", "w", encoding="utf8").write(h)
+    import shutil
+    shutil.copy("ci/campaign/icon.png", "assets/icon.png")
+    shutil.copy("ci/campaign/icon.png", "www/icon.png")
     print("pre done")
 
 

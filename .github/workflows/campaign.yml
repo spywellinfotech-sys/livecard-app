@@ -41,6 +41,10 @@ jobs:
         run: |
           pip install pillow --break-system-packages -q || pip install pillow -q
           python3 ci/make_icons.py
+      - name: Apply app icon
+        run: |
+          pip install pillow --break-system-packages -q || pip install pillow -q
+          python3 ci/make_icons.py
       - name: Set app version
         run: |
           sed -i "s/versionCode 1/versionCode $VER/; s/versionName \"1.0\"/versionName \"1.0.$VER\"/" android/app/build.gradle
